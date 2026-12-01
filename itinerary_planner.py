@@ -1,7 +1,6 @@
 """以現有資料推薦指定捷運站周邊的一個景點與一間餐廳。"""
 from datetime import datetime, timedelta
 import json
-from pathlib import Path
 import re
 import threading
 import time
@@ -12,7 +11,6 @@ from route_planner import QueryError, normalize
 from fare_calculator import FARE_MODES
 
 
-ROOT = Path(__file__).resolve().parent
 EXIT_SOURCE = 'https://web.metro.taipei/pages2026/WebStation/051/1'
 MAIN_EXITS = {
     'node/2793285506': 'M8', 'node/2793285507': 'M1', 'node/2793285508': 'M2',
@@ -94,13 +92,6 @@ class ItineraryPlanner:
         self.station_groups = self._station_groups()
         self.group_by_code = {code: group for group in self.station_groups for code in group}
         layers = json.loads(resources['/layers.json'])['layers']
-        raw_tags = {}
-        for layer in layers:
-            if layer.get('candidate_group') and not raw_tags:
-                raw_path = ROOT / Path(layer['id']).parent / 'overpass_raw.json'
-                if raw_path.is_file():
-                    raw = json.loads(raw_path.read_text(encoding='utf-8'))
-                    raw_tags = {f"{r.get('type')}/{r.get('id')}": r.get('tags', {}) for r in raw.get('elements', [])}
         seen = set()
         for layer in layers:
             if layer.get('error') or layer['url'] not in resources:
@@ -127,16 +118,15 @@ class ItineraryPlanner:
                     continue
                 seen.add(record_id)
                 osm_key = '/'.join(str(record_id).split('_')[-2:])
-                tags = raw_tags.get(osm_key, {})
                 coordinate_type = p.get('CoordinateType') or ('osm_bbox_center' if '_OSM_way_' in record_id or '_OSM_relation_' in record_id else 'point')
-                level = tags.get('level')
+                level = p.get('OSMLevel')
                 if coordinate_type == 'osm_bbox_center' or (level is not None and str(level) not in ('0', '0.0')):
                     continue
                 if 'possible_duplicate' in p.get('DataIssues', []):
                     continue
-                category = p.get('Category') or next((f'{k}={tags[k]}' for k in ('tourism', 'leisure', 'amenity') if k in tags), '')
+                category = p.get('Category', '')
                 self.places[kind].append({'id': record_id, 'name': str(name).strip(), 'lat': lat, 'lon': lon,
-                    'category': category, 'hours': p.get('ServiceTimeInfo') or tags.get('opening_hours', ''),
+                    'category': category, 'hours': p.get('ServiceTimeInfo', ''),
                     'cuisine': p.get('Cuisine', ''), 'source_url': p.get('SourceURL') or
                     (f'https://www.openstreetmap.org/{osm_key}' if '_OSM_' in record_id else ''),
                     'feature': feature})
@@ -316,6 +306,16 @@ class ItineraryPlanner:
                 raise QueryError(route_errors[0])
             raise QueryError(f'指定起點到{area_name}在此時段沒有完整可用班次，無法排定抵達時間；請確認班表或調整出發時間。')
         transit = min(transit_options, key=lambda r: r['total_s'])
+        minimum_s = transit['total_s'] + exit_s + visit_s + meal_s
+        if minimum_s > budget_s:
+            def duration_text(seconds):
+                minutes, seconds = divmod(seconds, 60)
+                return f'{minutes} 分' + (f' {seconds} 秒' if seconds else '')
+            raise QueryError(
+                f'可用時間不足：到{area_name}的捷運交通（含候車與轉乘）需 {duration_text(transit["total_s"])}'
+                f'，加上出站 {duration_text(exit_s)}、景點停留 {duration_text(visit_s)}、用餐 {duration_text(meal_s)}'
+                f'，至少需 {duration_text(minimum_s)}，已超過設定的 {duration_text(budget_s)}。'
+                '這還不包含出口到景點、景點到餐廳的步行時間；請增加可用總時間，或展開「停留與出站時間」縮短停留。')
         start = datetime.fromisoformat(transit['departure_at'])
         at_exit = datetime.fromisoformat(transit['arrival_at']) + timedelta(seconds=exit_s)
         deadline, calls, failed = time.monotonic()+40, 0, 0

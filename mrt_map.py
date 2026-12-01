@@ -1,4 +1,4 @@
-"""讀取 data/ 與 imports/ 最新候選資料，啟動本機互動地圖。"""
+"""讀取 data/ 的整合資料，啟動本機互動地圖。"""
 import argparse
 from collections import Counter
 from functools import partial
@@ -19,12 +19,6 @@ POINT_LIST_FILES = {
     ATTRACTION_FILE: ('Attractions', 'AttractionID'),
     'HotelList.json': ('Hotels', 'HotelID'),
     'RestaurantList.json': ('Restaurants', 'RestaurantID'),
-    'AttractionCandidates.json': ('Attractions', 'AttractionID'),
-    'RestaurantCandidates.json': ('Restaurants', 'RestaurantID'),
-}
-CANDIDATE_GROUPS = {
-    'AttractionCandidates.json': 'import_attractions',
-    'RestaurantCandidates.json': 'import_restaurants',
 }
 HIDDEN_DATA_FILES = set()
 TITLES = {
@@ -37,8 +31,6 @@ TITLES = {
     ATTRACTION_FILE: '景點',
     'HotelList.json': '飯店／旅宿',
     'RestaurantList.json': '餐廳',
-    'AttractionCandidates.json': '下載景點（待核對）',
-    'RestaurantCandidates.json': '下載餐廳（待核對）',
 }
 COLORS = ('#247a9a', '#8851b0', '#008675', '#b27a1d', '#d1495b')
 LAYER_COLORS = {
@@ -51,8 +43,6 @@ LAYER_COLORS = {
     ATTRACTION_FILE: '#0F766E',
     'HotelList.json': '#4F46E5',
     'RestaurantList.json': '#EA580C',
-    'AttractionCandidates.json': '#0F766E',
-    'RestaurantCandidates.json': '#EA580C',
 }
 # 衍生出口檔保留供資料作業使用，避免與原始出口在一般地圖重複繪製。
 DERIVED_EXIT_FILES = {'mrt_exits_clean.geojson', 'airport_mrt_exits_clean.geojson',
@@ -147,16 +137,7 @@ def filter_geojson(source):
     return {**source, 'features': kept}, counts
 
 
-def latest_candidate_paths(imports_dir):
-    imports_dir = Path(imports_dir).resolve()
-    for folder in sorted(imports_dir.glob('taipei_places_*'), reverse=True):
-        paths = [folder / filename for filename in CANDIDATE_GROUPS]
-        if folder.is_dir() and all(p.is_file() and p.resolve().is_relative_to(imports_dir) for p in paths):
-            return paths
-    return []
-
-
-def build_resources(data_dir=ROOT / 'data', imports_dir=ROOT / 'imports'):
+def build_resources(data_dir=ROOT / 'data'):
     data_dir = Path(data_dir).resolve()
     if not data_dir.is_dir():
         raise ValueError(f'找不到資料夾：{data_dir}')
@@ -165,35 +146,15 @@ def build_resources(data_dir=ROOT / 'data', imports_dir=ROOT / 'imports'):
                    if p.is_file() and (p.suffix.lower() == '.geojson' or p.name in POINT_LIST_FILES)
                    and p.name not in HIDDEN_DATA_FILES
                    and p.resolve().is_relative_to(data_dir))
-    sources = [(path, data_dir, '/data/') for path in paths]
-    sources.extend((path, Path(imports_dir).resolve(), '/imports/')
-                   for path in latest_candidate_paths(imports_dir))
-    point_ids = set()
-    for index, (path, base, prefix) in enumerate(sources):
-        relative = path.relative_to(base).as_posix()
-        info = {'id': ('imports/' if prefix == '/imports/' else '') + relative,
+    for index, path in enumerate(paths):
+        relative = path.relative_to(data_dir).as_posix()
+        info = {'id': relative,
                 'name': TITLES.get(path.name, path.stem),
-                'url': prefix + quote(relative, safe='/'),
+                'url': '/data/' + quote(relative, safe='/'),
                 'color': LAYER_COLORS.get(path.name, COLORS[index % len(COLORS)])}
-        if path.name in CANDIDATE_GROUPS:
-            info['candidate_group'] = CANDIDATE_GROUPS[path.name]
         try:
             loader = load_point_list if path.name in POINT_LIST_FILES else load_geojson
             data, counts = loader(path)
-            if info.get('candidate_group'):
-                unique = []
-                for feature in data['features']:
-                    if feature.get('id') and feature['id'] in point_ids:
-                        continue
-                    unique.append(feature)
-                    if feature.get('id'):
-                        point_ids.add(feature['id'])
-                counts['duplicate_existing'] = len(data['features']) - len(unique)
-                data['features'] = unique
-                counts['displayed'] = len(unique)
-                counts['geometry_types'] = dict(Counter(f['geometry']['type'] for f in unique))
-            elif path.name in POINT_LIST_FILES:
-                point_ids.update(f['id'] for f in data['features'] if f.get('id'))
             resources[info['url']] = json.dumps(data, ensure_ascii=False, allow_nan=False).encode('utf-8')
             info.update(counts, error=None)
         except (OSError, UnicodeError, ValueError, RecursionError) as error:
@@ -335,7 +296,7 @@ def main(argv=None):
         return 1
     url = f'http://127.0.0.1:{server.server_port}/'
     print(f'捷運資料地圖：{url}', flush=True)
-    print('地圖資料來自 data/ 與 imports/ 最新候選，捷運查詢來自 mrt_excel/；修改資料後請重新啟動。', flush=True)
+    print('地圖資料來自 data/ 整合清單，捷運查詢來自 mrt_excel/；下載新資料後先整合，再重新啟動。', flush=True)
     print('保持此終端機開啟；按 Ctrl+C 結束。地圖元件與街道底圖需要網路連線。', flush=True)
     if not args.no_browser:
         webbrowser.open(url)

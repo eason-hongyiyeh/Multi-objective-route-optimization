@@ -178,7 +178,7 @@ window.setupItineraryQuery = async function (map, routeUI) {
         const params = new URLSearchParams({ origin: labels.get(el('itinerary-origin').value.trim()) || el('itinerary-origin').value.trim(),
           destination: labels.get(el('itinerary-destination').value.trim()) || el('itinerary-destination').value.trim(),
           departure_at: el('itinerary-departure').value, holiday: el('itinerary-holiday').checked ? '1' : '0',
-          fare_mode: el('itinerary-fare-mode').value,
+          fare_mode: 'stored_value',
           preference: el('itinerary-preference').value, food: el('itinerary-food').value,
           budget_min: el('itinerary-budget').value, visit_min: el('itinerary-visit').value,
           meal_min: el('itinerary-meal').value, exit_min: el('itinerary-exit').value });

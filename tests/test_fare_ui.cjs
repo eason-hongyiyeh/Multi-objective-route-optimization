@@ -16,10 +16,9 @@ class Element {
   addEventListener(event, callback) { this.events[event] = callback; }
 }
 
-async function renderFare(fare, mode = 'full_fare') {
+async function renderFare(fare) {
   const elements = new Map();
   const el = id => { if (!elements.has(id)) elements.set(id, new Element(id)); return elements.get(id); };
-  el('itinerary-fare-mode').value = mode;
   let requestedUrl = '';
   const stop = { id: 'BL02', name: '永寧', line_name: '板南線', lat: 24.96, lon: 121.43 };
   const end = { id: 'LB12', name: '鶯桃福德', line_name: '三鶯線', lat: 24.96, lon: 121.33,
@@ -33,7 +32,10 @@ async function renderFare(fare, mode = 'full_fare') {
   const bounds = { extend() { return this; }, getSouthWest() { return [24,121]; }, getNorthEast() { return [25,122]; } };
   const layer = () => ({ addTo() { return this; }, bindTooltip() { return this; }, bindPopup() { return this; },
     clearLayers() {}, getBounds() { return bounds; } });
-  const context = { window: {}, document: { getElementById: el, createElement: tag => new Element(tag) },
+  const context = { window: {}, document: { getElementById: id => {
+    assert.notEqual(id, 'itinerary-fare-mode', '票卡選單已移除，不應再讀取');
+    return el(id);
+  }, createElement: tag => new Element(tag) },
     L: { featureGroup: layer, circleMarker: layer, geoJSON: layer, latLngBounds: () => bounds },
     Intl, Date, URLSearchParams, AbortController, setTimeout, clearTimeout,
     fetch: async url => { requestedUrl = url; return ({ ok: true, json: async () => url === '/api/stations'
@@ -46,7 +48,7 @@ async function renderFare(fare, mode = 'full_fare') {
   assert.equal(el('itinerary-form').dataset.ready, 'true');
   await el('itinerary-form').events.submit({ preventDefault() {} });
   assert.notEqual(el('itinerary-feedback').className, 'error', el('itinerary-feedback').textContent);
-  assert.equal(new URLSearchParams(requestedUrl.split('?')[1]).get('fare_mode'), mode);
+  assert.equal(new URLSearchParams(requestedUrl.split('?')[1]).get('fare_mode'), 'stored_value');
   return el('itinerary-results').textContent;
 }
 
@@ -72,13 +74,13 @@ async function run() {
   const stored = { ...fare, ticket_type: 'stored_value', base_total_twd: 55, discount_twd: 8, total_twd: 47,
     discounts: [{ from_id: 'BL01', to_id: 'LB01', status: 'applied', amount_twd: 8, reason: '同卡 1 小時內直接轉乘' }],
     note: '一般電子票證轉乘優惠' };
-  const discount = await renderFare(stored, 'stored_value');
+  const discount = await renderFare(stored);
   for (const text of ['捷運票價（一般電子票證）：NT$ 47', '全票合計：NT$ 55', '減 NT$ 8', '票價與轉乘優惠明細', '同卡 1 小時內直接轉乘']) assert.ok(discount.includes(text), text);
-  const uncertain = await renderFare({ ...stored, total_twd: null, discount_twd: null, discounts: [] }, 'stored_value');
+  const uncertain = await renderFare({ ...stored, total_twd: null, discount_twd: null, discounts: [] });
   assert.ok(uncertain.includes('轉乘優惠：待確認'));
   assert.ok(uncertain.includes('全票合計：NT$ 55'));
   assert.ok(!uncertain.includes('NT$ 47'));
-  console.log('PASS: full fare, missing data, estimates, discount, uncertain discount and selected-mode submission (5 cases)');
+  console.log('PASS: fare display, missing data, estimates, discounts and fixed stored-value submission (5 cases)');
 }
 
 run().catch(error => { console.error(error); process.exitCode = 1; });

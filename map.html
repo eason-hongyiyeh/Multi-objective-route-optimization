@@ -101,11 +101,8 @@
         <label class="field-label" for="itinerary-departure">出發日期與時間（臺灣時間）</label>
         <input id="itinerary-departure" type="datetime-local" required>
         <label class="holiday-option"><input id="itinerary-holiday" type="checkbox">出發日期為國定假日</label>
-        <label class="field-label" for="itinerary-fare-mode">票卡與轉乘優惠</label>
-        <select id="itinerary-fare-mode" aria-describedby="itinerary-fare-hint">
-          <option value="stored_value" selected>一般電子票證（含符合條件的轉乘優惠）</option>
-          <option value="full_fare">一般全票（不套用轉乘優惠）</option>
-        </select>
+        <span class="field-label">票卡與轉乘優惠</span>
+        <p class="route-note">一般電子票證（含符合條件的轉乘優惠）</p>
         <p id="itinerary-fare-hint" class="route-note">電子票證指同一張悠遊卡／一卡通／icash 一般卡；北捷與三鶯線須於 1 小時內直接轉乘。機捷不適用此 8 元優惠。</p>
         <label class="field-label" for="itinerary-preference">想逛什麼？</label>
         <select id="itinerary-preference"><option value="any">不限</option><option value="museum">博物館／藝廊</option><option value="park">公園／庭園</option><option value="temple">寺廟</option></select>
@@ -130,9 +127,9 @@
       <tbody id="visibility-controls"></tbody>
     </table>
     <p id="walking-hint" class="walking-hint" role="status"></p>
-    <section id="candidate-panel" hidden aria-label="下載地點資料">
+    <section id="candidate-panel" hidden aria-label="景點與餐廳資料">
       <p id="candidate-hint" class="walking-hint"></p>
-      <button id="candidate-focus" type="button">查看下載範圍</button>
+      <button id="candidate-focus" type="button">查看景點與餐廳範圍</button>
     </section>
   </aside>
   <div id="sidebar-resizer" role="separator" tabindex="0" aria-label="調整列表大小"
@@ -171,8 +168,8 @@
     const businessNames = { hotels: '飯店／旅宿', restaurants: '餐廳' };
     const businessColors = { hotels: '#4F46E5', restaurants: '#EA580C' };
     const candidates = new WeakMap();
-    const candidateNames = { import_attractions: '下載景點', import_restaurants: '下載餐廳' };
-    const candidateColors = { import_attractions: '#0F766E', import_restaurants: '#EA580C' };
+    const candidateColors = { attractions: '#0F766E', restaurants: '#EA580C' };
+    const placeGroups = { 'attractionlist_with_fee_and_hours.json': 'attractions', 'restaurantlist.json': 'restaurants' };
     const candidateCategories = { 'amenity=restaurant': '餐廳', 'amenity=fast_food': '速食',
       'amenity=food_court': '美食街', 'amenity=place_of_worship': '寺廟／宗教場所',
       'tourism=attraction': '景點', 'tourism=museum': '博物館', 'tourism=gallery': '藝廊',
@@ -616,8 +613,10 @@
       const stationFeatures = loaded.flatMap(({ data }) => (data?.features || []).filter(isStation));
       for (const { info, data } of loaded) {
         const filename = info.id.split('/').pop().toLowerCase();
-        if (info.candidate_group) {
-          for (const feature of data?.features || []) candidates.set(feature, info.candidate_group);
+        if (placeGroups[filename]) {
+          for (const feature of data?.features || []) {
+            if (feature.properties?.ImportSource) candidates.set(feature, placeGroups[filename]);
+          }
         }
         const group = { 'mrt_exits.geojson': 'mrt_exits', 'airport_mrt_exits.geojson': 'airport_exits' }[filename];
         if (group) for (const feature of data?.features || []) {
@@ -720,9 +719,9 @@
               { direction: 'top', offset: [0, -6] });
             if (exitGroup(feature)) layer.bindTooltip(node('span', featureName(feature, info)),
               { direction: 'top', offset: [0, -5] });
-            if (businesses.has(feature)) layer.bindTooltip(node('span', featureName(feature, info)),
+            if (businesses.has(feature) && !candidates.has(feature)) layer.bindTooltip(node('span', featureName(feature, info)),
               { direction: 'top', offset: [0, -6] });
-            if (isStation(feature) || nightMarkets.has(feature) || attractions.has(feature)) {
+            if (isStation(feature) || nightMarkets.has(feature) || (attractions.has(feature) && !candidates.has(feature))) {
               layer.bindTooltip(node('span', [featureName(feature, info), feature.properties.ref].filter(Boolean).join(' · ')),
                 { permanent: false, direction: 'right', offset: [10, 0], className: 'station-label' });
               stationMarkers.push(layer);
@@ -732,7 +731,7 @@
           }
         });
         if (group.getBounds().isValid()) allBounds.extend(group.getBounds());
-        if (info.candidate_group && group.getBounds().isValid()) candidateBounds.extend(group.getBounds());
+        if (placeGroups[info.id.split('/').pop().toLowerCase()] && group.getBounds().isValid()) candidateBounds.extend(group.getBounds());
       }
       const marketById = new Map(loaded.flatMap(({ data }) => (data?.features || [])
         .filter(feature => nightMarkets.has(feature)).map(feature => [sourceId(feature), feature])));
@@ -809,21 +808,19 @@
       }
       addRow('all', '全部', true);
       const present = new Set(entries.flatMap(entry => entry.ids));
-      for (const id of ['BR', 'R', 'R22A', 'G', 'G03A', 'O', 'BL', 'Y', 'LB', 'A', 'mrt_exits', 'airport_exits', 'night_markets', 'attractions', 'hotels', 'restaurants', 'import_attractions', 'import_restaurants', 'other']) {
-        if (present.has(id)) addRow(id, routeNames[id] || marketNames[id] || attractionNames[id] || businessNames[id] || candidateNames[id] || exitNames[id] || '未分類');
+      for (const id of ['BR', 'R', 'R22A', 'G', 'G03A', 'O', 'BL', 'Y', 'LB', 'A', 'mrt_exits', 'airport_exits', 'night_markets', 'attractions', 'hotels', 'restaurants', 'other']) {
+        if (present.has(id)) addRow(id, routeNames[id] || marketNames[id] || attractionNames[id] || businessNames[id] || exitNames[id] || '未分類');
       }
       addRow('walking_routes', '夜市步行路徑');
-      const candidateLayers = loaded.filter(({ info, data }) => info.candidate_group && data);
-      if (candidateLayers.length) {
+      const placeLayers = loaded.filter(({ info, data }) => placeGroups[info.id.toLowerCase()] && data);
+      if (placeLayers.length) {
         $('candidate-panel').hidden = false;
-        const counts = candidateLayers.map(({ info }) => `${candidateNames[info.candidate_group]} ${info.displayed.toLocaleString()} 筆`).join('、');
-        const duplicates = candidateLayers.reduce((total, { info }) => total + (info.duplicate_existing || 0), 0);
-        $('candidate-hint').textContent = `${counts}。空心點為待核對資料；移到點上查看名稱，點擊查看時間與來源。尚未篩選步行距離。`
-          + (duplicates ? ` ${duplicates} 筆相同 ID 的地點已使用既有標記。` : '');
+        const counts = placeLayers.map(({ info }) => `${info.name} ${info.displayed.toLocaleString()} 筆`).join('、');
+        $('candidate-hint').textContent = `${counts}。空心點為待核對資料；移到點上查看名稱，點擊查看時間與來源。整份清單尚未全面篩選步行距離。`;
         $('candidate-focus').disabled = !candidateBounds.isValid();
         $('candidate-focus').addEventListener('click', () => {
-          for (const { info } of candidateLayers) {
-            const control = controls.get(info.candidate_group)?.points;
+          for (const { info } of placeLayers) {
+            const control = controls.get(placeGroups[info.id.toLowerCase()])?.points;
             if (control) control.checked = true;
           }
           syncVisibility();
