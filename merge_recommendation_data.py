@@ -4,9 +4,11 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 from pathlib import Path
+import re
 import shutil
 
 from fetch_recommendation_data import read_json, valid_coordinate, write_json
+from classify_restaurants import classify_restaurant
 
 
 ROOT = Path(__file__).resolve().parent
@@ -14,6 +16,29 @@ GROUPS = (
     ('AttractionList_with_fee_and_hours.json', 'AttractionCandidates.json', 'Attractions', 'Attraction'),
     ('RestaurantList.json', 'RestaurantCandidates.json', 'Restaurants', 'Restaurant'),
 )
+ATTRACTION_DEFAULTS = {
+    'AttractionID': '', 'AttractionName': '', 'PositionLat': None, 'PositionLon': None,
+    'Category': '', 'PostalAddress': {}, 'ServiceTimeInfo': '', 'FeeInfo': '',
+    'CoordinateType': '', 'SourceURL': '', 'DataIssues': [], 'OSMLevel': None,
+    'NearbyStationIDs': [], 'PossibleDuplicateIDs': [], 'ImportSource': '',
+}
+
+
+def normalize_attraction(record):
+    row = {key: deepcopy(record.get(key, default)) for key, default in ATTRACTION_DEFAULTS.items()}
+    row.update({key: deepcopy(value) for key, value in record.items() if key not in row})
+    osm = re.fullmatch(r'Attraction_OSM_(node|way|relation)_(\d+)', row['AttractionID'])
+    if osm and not row['SourceURL']:
+        row['SourceURL'] = f'https://www.openstreetmap.org/{osm[1]}/{osm[2]}'
+    if not row['CoordinateType']:
+        row['CoordinateType'] = ('osm_node' if osm[1] == 'node' else 'osm_area_unverified') if osm else 'dataset_point'
+    issues = list(row['DataIssues'] or [])
+    if not str(row['ServiceTimeInfo'] or '').strip() and 'missing_opening_hours' not in issues:
+        issues.append('missing_opening_hours')
+    if row['CoordinateType'] == 'osm_area_unverified' and 'unverified_area_coordinate' not in issues:
+        issues.append('unverified_area_coordinate')
+    row['DataIssues'] = list(dict.fromkeys(issues))
+    return row
 
 
 def latest_source(root):
@@ -79,8 +104,12 @@ def merge_data(root=ROOT, source=None):
             raise ValueError(f'{candidate} 尚未完成下載。')
         relative = candidate_path.relative_to(root).as_posix()
         rows, duplicates = merge_records(original[key], incoming[key], prefix, relative, raw_tags)
+        if prefix == 'Restaurant':
+            for row in rows:
+                osm_id = '/'.join(row['RestaurantID'].split('_')[-2:])
+                row.update(classify_restaurant(row, raw_tags.get(osm_id, {})))
         output = deepcopy(original)
-        output[key] = rows
+        output[key] = [normalize_attraction(row) for row in rows] if prefix == 'Attraction' else rows
         original_metadata = {k: output.pop(k) for k in ('ProviderID', 'UpdateInterval') if k in output}
         if original_metadata:
             output.setdefault('OriginalMetadata', {}).update(original_metadata)

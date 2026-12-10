@@ -9,7 +9,8 @@
 | [tests/](tests/) | 檢查票價、下載重試、資料整合及顯示功能，協助確認修改沒有破壞功能。 |
 | [docs/](docs/full_fare.md) | 票價規則與計算案例。 |
 | [fetch_recommendation_data.py](fetch_recommendation_data.py) | 抓取並清理 OSM 餐廳與景點；`--all-stations` 逐站查詢、失敗重試並保留進度，`--resume` 沿用成功資料並補未完成車站，`--clean-latest` 清理最新資料。 |
-| [merge_recommendation_data.py](merge_recommendation_data.py) | 將最新完整下載整合到 data/ 的景點、餐廳主檔；相同 ID 只留一筆，保留原有欄位，先備份再寫入。 |
+| [merge_recommendation_data.py](merge_recommendation_data.py) | 將下載資料整合到 data/ 的景點、餐廳主檔；相同 ID 只留一筆，景點統一欄位格式，保留原有內容，先備份再寫入。 |
+| [classify_restaurants.py](classify_restaurants.py) | 用現有來源標籤及明確店名分類餐飲資料，將類別與依據寫入餐廳主檔；資訊不足或衝突時保留待分類。 |
 | [calculate_market_walks.py](calculate_market_walks.py) | 計算夜市到最近捷運站點的道路步行路徑，保留 20 分鐘（1,200 公尺）內的結果。 |
 | [map.html](map.html) | 網頁地圖、遊玩行程推薦表單、圖層勾選與地點資訊。 |
 | [itinerary_query.js](itinerary_query.js) | 遊玩推薦表單送出、行程卡片及道路步行路徑顯示。 |
@@ -31,6 +32,8 @@
 
 出口座標沿用原始 GeoJSON，不改寫資料、不用車站中心代替出口。優先使用來源站碼／站名；台北車站 M1～M8 保留既有[北捷官方出口表](https://web.metro.taipei/pages2026/WebStation/051/1)配對。缺所屬站的一般出口，僅在距最近車站不超過 300 公尺、與第二近車站至少相差 50 公尺時配對，結果會標明為座標推定。缺編號、地下街、緊急／禁止通行、待確認座標及歸屬不明的出口不納入；有明確歸屬但距車站超過 600 公尺也不使用。
 
-左側以「景點」「餐廳」統一控制原有及下載的地點，不再分成下載圖層。空心點仍代表待核對的 OSM 資料，滑鼠移入顯示名稱，點擊可看時間、來源與缺漏；整合不代表已核對營業時間或篩選步行 1,200 公尺。最新合併原始回應留在 imports/。整合程式有新變更時會先備份至 imports/integration_backups/；本次已驗證完成的舊備份與下載暫存已清除。以後下載新一批資料後，先執行 `python merge_recommendation_data.py`，再重啟地圖。
+左側以「景點」「餐廳」統一控制原有及下載的地點。景點主檔內每筆都使用相同 15 欄，地圖與推薦共同讀取；景點採相同圓點與資訊視窗，不再按下載來源區分樣式。餐廳空心點仍代表下載資料。點擊可看時間、來源與缺漏；整合不代表已核對營業時間或篩選步行 1,200 公尺。最新合併原始回應留在 imports/。整合程式有新變更時會先備份至 imports/integration_backups/。以後下載新一批資料後，先執行 `python merge_recommendation_data.py`，再重啟地圖。
+
+餐飲分類可執行 `python classify_restaurants.py`；加上 `--dry-run` 只預覽統計。分類保留全部店家與原始欄位，新增 `RestaurantType`、`ClassificationSource`、`ClassificationEvidence`，也會在地圖餐廳資訊視窗顯示。合併新資料時會套用相同規則；來源與店名推定都不是人工確認結果，這一階段僅整理分類，尚未改動行程推薦的用餐篩選條件。
 
 機捷平假日使用相同班表。文湖線使用 `BR-EST-1`、`BR-EST-2` 班距估算表：平日尖峰 3 分鐘、離峰與假日 7 分鐘、23:00 後 12 分鐘，兩端 06:00 首班、次日 00:00 末班；沿途依路段時間推算，查詢會標示「班距估算」，不是官方逐班時刻。估算不含資料未提供的途中停站或中途站始發列車；票價缺漏會標示「資料待補」。

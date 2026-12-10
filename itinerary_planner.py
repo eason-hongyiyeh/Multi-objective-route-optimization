@@ -120,7 +120,7 @@ class ItineraryPlanner:
                 osm_key = '/'.join(str(record_id).split('_')[-2:])
                 coordinate_type = p.get('CoordinateType') or ('osm_bbox_center' if '_OSM_way_' in record_id or '_OSM_relation_' in record_id else 'point')
                 level = p.get('OSMLevel')
-                if coordinate_type == 'osm_bbox_center' or (level is not None and str(level) not in ('0', '0.0')):
+                if coordinate_type in ('osm_bbox_center', 'osm_area_unverified') or (level is not None and str(level) not in ('0', '0.0')):
                     continue
                 if 'possible_duplicate' in p.get('DataIssues', []):
                     continue

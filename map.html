@@ -179,6 +179,7 @@
       'historic=archaeological_site': '考古遺址', 'historic=castle': '城堡', 'historic=building': '歷史建物' };
     const candidateIssues = { missing_name: '缺少名稱', missing_opening_hours: '缺少營業／開放時間',
       representative_coordinate: '物件外框中心，並非已確認入口',
+      unverified_area_coordinate: '區域物件座標，尚未確認為實際入口',
       representative_point_outside_radius: '代表點在下載範圍外，需核對物件範圍',
       possible_duplicate: '疑似與其他下載地點重複',
       existing_project_record: '與既有地點 ID 相同',
@@ -355,9 +356,19 @@
       box.append(node('div', featureName(feature, info), 'popup-title'), node('div', info.id, 'popup-source'));
       if (sourceId(feature)) box.append(node('div', `來源物件：${sourceId(feature)}`, 'popup-row'));
       if (station.name) box.append(node('div', `車站：${station.name}`, 'popup-row'));
+      if (p.RestaurantID && p.RestaurantType) {
+        const methods = { source_tags: '依來源標籤', name_rule: '依店名規則推定',
+          source_and_name: '依來源標籤與店名推定', insufficient_evidence: '資訊不足，暫不分類',
+          conflicting_evidence: '線索衝突或類型不明，待確認', manual: '人工指定' };
+        box.append(node('div', `餐飲分類：${p.RestaurantType}`, 'popup-row'),
+          node('div', `判定方式：${methods[p.ClassificationSource] || '待確認'}`, 'popup-row'));
+        const details = node('details'); details.append(node('summary', '查看分類依據'));
+        for (const evidence of p.ClassificationEvidence || []) details.append(node('div', evidence, 'popup-row'));
+        box.append(details);
+      }
       if (candidates.has(feature)) {
         box.classList.add('business-popup');
-        box.append(node('div', `分類：${candidateCategories[p.Category] || p.Category || '未提供'}`, 'popup-row'),
+        box.append(node('div', `來源分類：${candidateCategories[p.Category] || p.Category || '未提供'}`, 'popup-row'),
           node('div', '資料狀態：下載候選，營業狀態與時間尚未核對。', 'popup-row'),
           node('div', `營業／開放時間（OSM 原文）：${p.ServiceTimeInfo || '未提供'}`, 'popup-row'),
           node('div', '步行距離：尚未計算，不代表符合捷運出口 1,200 公尺內的條件。', 'popup-row'),
@@ -396,11 +407,24 @@
           .filter(value => typeof value === 'string' && value.trim()).join('');
         const admission = p.IsAccessibleForFree === 1 ? '免費入場'
           : p.IsAccessibleForFree === 0 ? '需入場相關費用' : '未提供';
-        box.append(node('div', '分類：景點', 'popup-row'),
+        const coordinateText = { osm_bbox_center: '物件外框中心，並非已確認入口',
+          osm_area_unverified: '區域物件位置，尚未確認實際入口',
+          osm_node: 'OSM 節點位置，仍需核對實際入口',
+          dataset_point: '來源資料提供的點位，仍需核對實際入口' };
+        box.append(node('div', `分類：${candidateCategories[p.Category] || p.Category || '景點（未提供分類）'}`, 'popup-row'),
           node('div', `地址：${addressText || '未提供'}`, 'popup-row'),
           node('div', `開放時間：${p.ServiceTimeInfo || '未提供'}`, 'popup-row'),
           node('div', `入場：${admission}`, 'popup-row'),
-          node('div', `費用說明：${p.FeeInfo || '未提供'}`, 'popup-row'));
+          node('div', `費用說明：${p.FeeInfo || '未提供'}`, 'popup-row'),
+          node('div', `座標：${coordinateText[p.CoordinateType] || '來源點位，入口待核對'}`, 'popup-row'),
+          node('div', '步行可達性與開放時段由行程查詢檢查；圖示不代表已確認入口或營業狀態。', 'popup-row'));
+        if (p.OSMLevel !== null && p.OSMLevel !== undefined) box.append(node('div', `來源樓層：${p.OSMLevel}`, 'popup-row'));
+        for (const issue of p.DataIssues || []) box.append(node('div', `待核對：${candidateIssues[issue] || issue}`, 'popup-row'));
+        if (/^https?:\/\//i.test(p.SourceURL || '')) {
+          const link = node('a', '查看來源資料');
+          link.href = p.SourceURL; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          box.append(link);
+        }
       } else if (nightMarkets.has(feature)) {
         box.append(node('div', '分類：夜市', 'popup-row'));
         if (p.opening_hours_text) {
@@ -613,7 +637,7 @@
       const stationFeatures = loaded.flatMap(({ data }) => (data?.features || []).filter(isStation));
       for (const { info, data } of loaded) {
         const filename = info.id.split('/').pop().toLowerCase();
-        if (placeGroups[filename]) {
+        if (filename === 'restaurantlist.json') {
           for (const feature of data?.features || []) {
             if (feature.properties?.ImportSource) candidates.set(feature, placeGroups[filename]);
           }
@@ -691,7 +715,7 @@
               fillColor: businessColors[businesses.get(feature)], fillOpacity: 1,
               className: `business-point ${businesses.get(feature)}-point` });
             if (attractions.has(feature)) return L.circleMarker(latlng, { pane: 'attractions',
-              radius: 8, color: '#fff', weight: 2,
+              radius: 6, color: '#fff', weight: 1.5,
               fillColor: attractionColors.attractions, fillOpacity: 1, className: 'attraction-point' });
             if (exitGroup(feature)) return L.circleMarker(latlng, { pane: 'exits',
               radius: 5, color: '#fff', weight: 1.5, fillColor: exitColors[exitGroup(feature)],
@@ -721,7 +745,7 @@
               { direction: 'top', offset: [0, -5] });
             if (businesses.has(feature) && !candidates.has(feature)) layer.bindTooltip(node('span', featureName(feature, info)),
               { direction: 'top', offset: [0, -6] });
-            if (isStation(feature) || nightMarkets.has(feature) || (attractions.has(feature) && !candidates.has(feature))) {
+            if (isStation(feature) || nightMarkets.has(feature) || attractions.has(feature)) {
               layer.bindTooltip(node('span', [featureName(feature, info), feature.properties.ref].filter(Boolean).join(' · ')),
                 { permanent: false, direction: 'right', offset: [10, 0], className: 'station-label' });
               stationMarkers.push(layer);
@@ -816,7 +840,7 @@
       if (placeLayers.length) {
         $('candidate-panel').hidden = false;
         const counts = placeLayers.map(({ info }) => `${info.name} ${info.displayed.toLocaleString()} 筆`).join('、');
-        $('candidate-hint').textContent = `${counts}。空心點為待核對資料；移到點上查看名稱，點擊查看時間與來源。整份清單尚未全面篩選步行距離。`;
+        $('candidate-hint').textContent = `${counts}。景點已統一資料格式與圖示；點擊查看時間、來源與待核對項目。餐廳空心點為下載資料。整份清單尚未全面篩選步行距離。`;
         $('candidate-focus').disabled = !candidateBounds.isValid();
         $('candidate-focus').addEventListener('click', () => {
           for (const { info } of placeLayers) {

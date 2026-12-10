@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -16,6 +17,40 @@ def record(prefix, number, **extra):
 
 
 class MergeTests(unittest.TestCase):
+    def test_attraction_schema_preserves_values_and_does_not_invent_missing_data(self):
+        old = record('Attraction', 1, FeeInfo='免費', PostalAddress={'City': '臺北市'})
+        incoming = record('Attraction', 2, CoordinateType='osm_bbox_center',
+                          ImportSource='imports/test.json', DataIssues=['representative_coordinate'])
+        normalized = [merge.normalize_attraction(row) for row in (old, incoming)]
+        self.assertEqual(set(normalized[0]), set(normalized[1]))
+        self.assertEqual(set(normalized[0]), set(merge.ATTRACTION_DEFAULTS))
+        for key, value in old.items():
+            self.assertEqual(normalized[0][key], value)
+        self.assertEqual(normalized[0]['CoordinateType'], 'osm_node')
+        self.assertEqual(normalized[0]['SourceURL'], 'https://www.openstreetmap.org/node/1')
+        self.assertEqual(normalized[1]['FeeInfo'], '')
+        self.assertIn('missing_opening_hours', normalized[0]['DataIssues'])
+        self.assertIn('representative_coordinate', normalized[1]['DataIssues'])
+        self.assertNotIn('DataIssues', old)
+        self.assertEqual(merge.normalize_attraction(normalized[0]), normalized[0])
+
+    def test_unified_attractions_keep_coordinate_restrictions_for_recommendations(self):
+        rows = [record('Attraction', 1),
+                record('Attraction', 2, ImportSource='imports/test.json'),
+                record('Attraction', 3, AttractionID='Attraction_OSM_way_3'),
+                record('Attraction', 4, CoordinateType='osm_bbox_center', ImportSource='imports/test.json')]
+        rows = [merge.normalize_attraction(row) for row in rows]
+        self.assertEqual(rows[2]['CoordinateType'], 'osm_area_unverified')
+        self.assertIn('unverified_area_coordinate', rows[2]['DataIssues'])
+        features = [{'type': 'Feature', 'properties': row,
+                     'geometry': {'type': 'Point', 'coordinates': [row['PositionLon'], row['PositionLat']]}}
+                    for row in rows]
+        resources = {'/layers.json': json.dumps({'layers': [{'id': 'attractions', 'url': '/attractions'}]}),
+                     '/attractions': json.dumps({'features': features})}
+        planner = mrt_map.ItineraryPlanner(SimpleNamespace(stops={}, transfers={}), resources, router=object())
+        self.assertEqual([p['id'] for p in planner.places['attraction']],
+                         ['Attraction_OSM_node_1', 'Attraction_OSM_node_2'])
+
     def test_same_id_preserves_original_fields_and_fills_missing_values(self):
         old = record('Attraction', 1, FeeInfo='免費', ServiceTimeInfo='每日開放')
         new = record('Attraction', 1, PositionLat=26., FeeInfo='付費', ServiceTimeInfo='Mo-Fr 10:00-17:00',
@@ -66,6 +101,8 @@ class MergeTests(unittest.TestCase):
         source_bytes = {p: p.read_bytes() for p in source.iterdir()}
         summary, backup = merge.merge_data(root)
         self.assertTrue(all(s['merged'] == 2 for s in summary.values()))
+        attractions = json.loads((root / 'data' / merge.GROUPS[0][0]).read_text(encoding='utf-8'))['Attractions']
+        self.assertTrue(all(set(row) == set(merge.ATTRACTION_DEFAULTS) for row in attractions))
         for name, original in original_bytes.items():
             self.assertEqual((backup / name).read_bytes(), original)
         first = {name: (root / 'data' / name).read_bytes() for name in original_bytes}
