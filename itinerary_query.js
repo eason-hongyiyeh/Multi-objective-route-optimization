@@ -1,4 +1,4 @@
-window.setupItineraryQuery = async function (map, routeUI) {
+window.setupItineraryQuery = async function (map, routeUI, heldPlaceIds = new Set()) {
   const el = id => document.getElementById(id);
   const node = (tag, text, cls) => {
     const item = document.createElement(tag);
@@ -81,7 +81,9 @@ window.setupItineraryQuery = async function (map, routeUI) {
     const places = [result.exit, result.attraction, result.restaurant];
     const labels = [result.exit.name, `① ${result.attraction.name}`, `② ${result.restaurant.name}`];
     for (let i = 0; i < places.length; i++) {
-      const place = places[i], popup = node('div');
+      const place = places[i];
+      if (i > 0 && heldPlaceIds.has(place.id)) continue;
+      const popup = node('div');
       popup.append(node('strong', labels[i]));
       if (place.hours_status) popup.append(node('p', hoursText(place.hours_status)));
       L.circleMarker([place.lat, place.lon], { pane: 'itinerary', radius: 8,
@@ -100,9 +102,12 @@ window.setupItineraryQuery = async function (map, routeUI) {
       if (/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(place.source_url || '')) {
         const link = node('a', '查看地點來源'); link.href = place.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link);
       }
-      const focus = node('button', '在地圖查看', 'route-focus'); focus.type = 'button';
-      focus.addEventListener('click', () => map.setView([place.lat, place.lon], 17));
-      card.append(node('br'), focus); results.append(card);
+      if (!heldPlaceIds.has(place.id)) {
+        const focus = node('button', '在地圖查看', 'route-focus'); focus.type = 'button';
+        focus.addEventListener('click', () => map.setView([place.lat, place.lon], 17));
+        card.append(node('br'), focus);
+      }
+      results.append(card);
     }
     const bounds = L.latLngBounds(overlay.getBounds());
     const allBounds = L.latLngBounds(bounds.getSouthWest(), bounds.getNorthEast());

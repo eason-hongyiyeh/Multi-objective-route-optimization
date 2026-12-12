@@ -31,6 +31,7 @@ TITLES = {
     ATTRACTION_FILE: '景點',
     'HotelList.json': '飯店／旅宿',
     'RestaurantList.json': '餐廳',
+    'convenience_stores.geojson': '便利商店',
 }
 COLORS = ('#247a9a', '#8851b0', '#008675', '#b27a1d', '#d1495b')
 LAYER_COLORS = {
@@ -43,6 +44,7 @@ LAYER_COLORS = {
     ATTRACTION_FILE: '#0F766E',
     'HotelList.json': '#4F46E5',
     'RestaurantList.json': '#EA580C',
+    'convenience_stores.geojson': '#46576A',
 }
 # 衍生出口檔保留供資料作業使用，避免與原始出口在一般地圖重複繪製。
 DERIVED_EXIT_FILES = {'mrt_exits_clean.geojson', 'airport_mrt_exits_clean.geojson',

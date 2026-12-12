@@ -30,6 +30,13 @@
     td, thead th:not(:first-child) { text-align: center; width: 48px; }
     .line-name { display: flex; align-items: center; gap: 8px; }
     .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .category-toggle { border: 0; padding: 5px 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .category-toggle::after { content: ''; width: 6px; height: 6px; border: solid #5f777c; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); flex-shrink: 0; }
+    .category-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
+    .category-toggle:focus-visible { outline: 2px solid #236a58; outline-offset: 3px; }
+    .category-count { color: #5f777c; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .category-row td { width: auto; height: auto; padding: 4px 8px; background: #eaf1ed; text-align: left; }
+    .category-option { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
     .all-row { background: #e7efeb; }
     .all-row th { padding-left: 8px; }
     input[type=checkbox] { accent-color: #236a58; width: 18px; height: 18px; cursor: pointer; margin: 0; vertical-align: middle; }
@@ -165,18 +172,24 @@
     const attractionNames = { attractions: '景點' };
     const attractionColors = { attractions: '#0F766E' };
     const businesses = new WeakMap();
-    const businessNames = { hotels: '飯店／旅宿', restaurants: '餐廳' };
-    const businessColors = { hotels: '#4F46E5', restaurants: '#EA580C' };
+    const businessNames = { hotels: '飯店／旅宿', restaurants: '餐廳', convenience_stores: '便利商店' };
+    const businessColors = { hotels: '#4F46E5', restaurants: '#EA580C', convenience_stores: '#46576A' };
     const candidates = new WeakMap();
     const candidateColors = { attractions: '#0F766E', restaurants: '#EA580C' };
     const placeGroups = { 'attractionlist_with_fee_and_hours.json': 'attractions', 'restaurantlist.json': 'restaurants' };
     const candidateCategories = { 'amenity=restaurant': '餐廳', 'amenity=fast_food': '速食',
       'amenity=food_court': '美食街', 'amenity=place_of_worship': '寺廟／宗教場所',
-      'tourism=attraction': '景點', 'tourism=museum': '博物館', 'tourism=gallery': '藝廊',
+      'tourism=attraction': '其他景點', 'tourism=museum': '博物館', 'tourism=gallery': '藝廊',
       'tourism=viewpoint': '觀景點', 'tourism=zoo': '動物園', 'tourism=theme_park': '主題樂園',
       'tourism=aquarium': '水族館', 'leisure=park': '公園', 'leisure=garden': '庭園',
       'historic=monument': '紀念碑', 'historic=memorial': '紀念物', 'historic=ruins': '遺跡',
       'historic=archaeological_site': '考古遺址', 'historic=castle': '城堡', 'historic=building': '歷史建物' };
+    function placeCategory(kind, properties) {
+      if (kind === 'hotels') return properties.HotelSubtype || properties.HotelType || '待分類';
+      if (kind === 'restaurants') return properties.RestaurantType || '待分類';
+      return candidateCategories[properties.Category] || '待分類';
+    }
+    const isHeldCategory = category => /^(?:待分類$|未分類$|其他)/.test(category);
     const candidateIssues = { missing_name: '缺少名稱', missing_opening_hours: '缺少營業／開放時間',
       representative_coordinate: '物件外框中心，並非已確認入口',
       unverified_area_coordinate: '區域物件座標，尚未確認為實際入口',
@@ -283,6 +296,10 @@
         || `未提供名稱的${candidates.get(feature) === 'import_restaurants' ? '餐廳' : '景點'} · ${sourceId(feature)}`;
       if (businesses.get(feature) === 'hotels') return p.HotelName || '未提供名稱的旅宿';
       if (businesses.get(feature) === 'restaurants') return p.RestaurantName || '未提供名稱的餐廳';
+      if (businesses.get(feature) === 'convenience_stores') {
+        const name = p.name || '便利商店（未提供店名）';
+        return p.branch && !name.includes(p.branch) ? `${name} · ${p.branch}` : name;
+      }
       if (attractions.has(feature)) return p.AttractionName || '未提供名稱的景點';
       if (exitGroup(feature) === 'airport_exits') {
         const exitName = String(p.ExitName_zh || p.ExitID || (p.ref ? `出入口 ${p.ref}` : '出入口（編號未提供）')).replace(/^出口/, '出入口');
@@ -353,6 +370,7 @@
     }
     function popup(feature, info, station, showWalking) {
       const p = feature.properties || {}, box = node('div');
+      const isConvenienceStore = businesses.get(feature) === 'convenience_stores';
       box.append(node('div', featureName(feature, info), 'popup-title'), node('div', info.id, 'popup-source'));
       if (sourceId(feature)) box.append(node('div', `來源物件：${sourceId(feature)}`, 'popup-row'));
       if (station.name) box.append(node('div', `車站：${station.name}`, 'popup-row'));
@@ -383,13 +401,36 @@
           link.href = p.SourceURL; link.target = '_blank'; link.rel = 'noopener noreferrer';
           box.append(link);
         }
+      } else if (isConvenienceStore) {
+        box.classList.add('business-popup');
+        if (p.walk_origin) {
+          const origin = p.walk_origin_type === 'station' ? `${p.walk_origin}（車站點位）` : p.walk_origin;
+          const codes = Array.isArray(p.station_codes) ? p.station_codes.join('／') : '';
+          box.append(node('div', `步行起點：${[origin, codes].filter(Boolean).join(' · ')}`, 'popup-row'));
+        }
+        if (Number.isFinite(p.walk_distance_m)) {
+          box.append(node('div', `步行距離：約 ${p.walk_distance_m.toLocaleString()} 公尺`, 'popup-row'));
+        }
+        box.append(node('div', `地址：${p.address || '未提供'}`, 'popup-row'));
+        if (p.brand) box.append(node('div', `品牌：${p.brand}`, 'popup-row'));
+        if (!p.opening_hours) box.append(node('div', '營業時間：未提供', 'popup-row'));
+        if (p.coordinate_type === 'osm_area_center') box.append(node('div', '座標為店家範圍的代表點。', 'popup-row'));
+        if (/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(p.source_url || '')) {
+          const link = node('a', '查看 OpenStreetMap 資料');
+          link.href = p.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          box.append(link);
+        }
       } else if (businesses.has(feature)) {
         box.classList.add('business-popup');
         const kind = businesses.get(feature), address = p.PostalAddress || {};
         const addressText = [address.City, address.Town, address.StreetAddress]
           .filter(value => typeof value === 'string' && value.trim()).join('');
-        box.append(node('div', `分類：${businessNames[kind]}`, 'popup-row'),
-          node('div', `地址：${addressText || '未提供'}`, 'popup-row'),
+        const category = kind === 'hotels' ? p.HotelType || businessNames[kind] : businessNames[kind];
+        box.append(node('div', `分類：${category}`, 'popup-row'));
+        if (kind === 'hotels' && p.HotelSubtype) {
+          box.append(node('div', `住宿形式（依名稱）：${p.HotelSubtype}`, 'popup-row'));
+        }
+        box.append(node('div', `地址：${addressText || '未提供'}`, 'popup-row'),
           node('div', `營業時間：${p.ServiceTimeInfo || '未提供'}`, 'popup-row'));
         if (kind === 'restaurants' && Array.isArray(p.CuisineClasses) && p.CuisineClasses.length) {
           box.append(node('div', `餐飲類型：${p.CuisineClasses.map(code => cuisineNames[code] || `代碼 ${code}`).join('、')}`, 'popup-row'));
@@ -411,7 +452,7 @@
           osm_area_unverified: '區域物件位置，尚未確認實際入口',
           osm_node: 'OSM 節點位置，仍需核對實際入口',
           dataset_point: '來源資料提供的點位，仍需核對實際入口' };
-        box.append(node('div', `分類：${candidateCategories[p.Category] || p.Category || '景點（未提供分類）'}`, 'popup-row'),
+        box.append(node('div', `分類：${placeCategory('attractions', p)}`, 'popup-row'),
           node('div', `地址：${addressText || '未提供'}`, 'popup-row'),
           node('div', `開放時間：${p.ServiceTimeInfo || '未提供'}`, 'popup-row'),
           node('div', `入場：${admission}`, 'popup-row'),
@@ -488,6 +529,7 @@
         amenity: '設施類型（來源標記）', highway: '道路／站點類型（來源標記）' };
       for (const [key, label] of Object.entries(fields)) {
         if (key === 'opening_hours' && nightMarkets.has(feature) && p.opening_hours_text) continue;
+        if (isConvenienceStore && (key === 'branch' || p[key] === '')) continue;
         if (p[key] !== undefined && p[key] !== null) box.append(node('div', `${label}：${displayValue(p[key])}`, 'popup-row'));
       }
       if (!isStation(feature) && linkedStation(feature)?.name) {
@@ -652,7 +694,8 @@
         if (filename === 'attractionlist_with_fee_and_hours.json') {
           for (const feature of data?.features || []) attractions.add(feature);
         }
-        const business = { 'hotellist.json': 'hotels', 'restaurantlist.json': 'restaurants' }[filename];
+        const business = { 'hotellist.json': 'hotels', 'restaurantlist.json': 'restaurants',
+          'convenience_stores.geojson': 'convenience_stores' }[filename];
         if (business) for (const feature of data?.features || []) businesses.set(feature, business);
       }
       stationById.clear();
@@ -663,6 +706,8 @@
       }
       const entries = [], stationMarkers = [], allBounds = L.latLngBounds(), candidateBounds = L.latLngBounds();
       const controls = new Map(), masterControls = {};
+      const placeCategories = new Map(['attractions', 'hotels', 'restaurants'].map(id => [id, new Map()]));
+      const heldPlaceIds = new Set();
       const labelsToggle = $('labels-toggle'), labelsStorageKey = 'mrt-map-point-labels';
       let showPointLabels = true;
       try { showPointLabels = localStorage.getItem(labelsStorageKey) !== 'false'; }
@@ -695,7 +740,15 @@
       map.on('zoomend', syncLabels);
       for (const { info, data } of loaded) {
         if (!data) continue;
+        const filename = info.id.split('/').pop().toLowerCase();
+        const placeKind = placeGroups[filename] || (filename === 'hotellist.json' ? 'hotels' : null);
         const group = L.geoJSON(data, {
+          filter: feature => {
+            if (!placeKind || !isHeldCategory(placeCategory(placeKind, feature.properties || {}))) return true;
+            const id = sourceId(feature);
+            if (id) heldPlaceIds.add(id);
+            return false;
+          },
           style: feature => {
             if (['Point', 'MultiPoint'].includes(feature.geometry.type)) return {};
             if (nightMarkets.has(feature)) return { color: marketColors.night_markets,
@@ -750,12 +803,20 @@
                 { permanent: false, direction: 'right', offset: [10, 0], className: 'station-label' });
               stationMarkers.push(layer);
             }
-            entries.push({ layer, ids: displayLineIds(feature),
-              kind: ['Point', 'MultiPoint'].includes(feature.geometry.type) ? 'points' : 'routes' });
+            const ids = displayLineIds(feature), kind = ['Point', 'MultiPoint'].includes(feature.geometry.type) ? 'points' : 'routes';
+            const entry = { layer, ids, kind };
+            const categories = kind === 'points' && placeCategories.get(ids[0]);
+            if (categories) {
+              const name = placeCategory(ids[0], feature.properties || {});
+              if (!categories.has(name)) categories.set(name, { name, count: 0, box: node('input') });
+              entry.category = categories.get(name);
+              entry.category.count += 1;
+            }
+            entries.push(entry);
           }
         });
         if (group.getBounds().isValid()) allBounds.extend(group.getBounds());
-        if (placeGroups[info.id.split('/').pop().toLowerCase()] && group.getBounds().isValid()) candidateBounds.extend(group.getBounds());
+        if (placeGroups[filename] && group.getBounds().isValid()) candidateBounds.extend(group.getBounds());
       }
       const marketById = new Map(loaded.flatMap(({ data }) => (data?.features || [])
         .filter(feature => nightMarkets.has(feature)).map(feature => [sourceId(feature), feature])));
@@ -780,10 +841,17 @@
         : '目前沒有 20 分鐘內的步行路徑可顯示。');
       function syncVisibility() {
         for (const entry of entries) {
-          const visible = entry.ids.includes('walking_routes') ? entry.visible
-            : entry.ids.some(id => controls.get(id)?.[entry.kind]?.checked);
+          const visible = entry.category?.box.checked ?? (entry.ids.includes('walking_routes') ? entry.visible
+            : entry.ids.some(id => controls.get(id)?.[entry.kind]?.checked));
           if (visible && !map.hasLayer(entry.layer)) entry.layer.addTo(map);
           else if (!visible && map.hasLayer(entry.layer)) map.removeLayer(entry.layer);
+        }
+        for (const [id, categories] of placeCategories) {
+          if (!categories.size) continue;
+          const pointsBox = controls.get(id).points;
+          const count = [...categories.values()].filter(category => category.box.checked).length;
+          pointsBox.checked = count === categories.size;
+          pointsBox.indeterminate = count > 0 && count < categories.size;
         }
         const walkingBox = controls.get('walking_routes')?.routes;
         if (walkingBox) {
@@ -801,8 +869,46 @@
         }
         syncLabels();
       }
+      function setLayerChecked(id, kind, checked) {
+        const box = controls.get(id)?.[kind];
+        if (!box || box.disabled) return;
+        box.checked = checked;
+        if (kind === 'points') {
+          for (const category of placeCategories.get(id)?.values() || []) category.box.checked = checked;
+        } else if (id === 'walking_routes') {
+          for (const entry of walkingEntries.values()) entry.visible = checked;
+        }
+      }
+      function addCategoryRow(id, title, categories) {
+        const row = node('tr', undefined, 'category-row'), cell = node('td');
+        row.id = `${id}-categories`;
+        row.hidden = true;
+        cell.colSpan = 3;
+        const ordered = [...categories.values()].sort((a, b) => b.count - a.count);
+        const total = ordered.reduce((sum, category) => sum + category.count, 0);
+        for (const { name, count, box } of ordered) {
+          const option = node('label', undefined, 'category-option');
+          box.type = 'checkbox';
+          box.checked = true;
+          box.addEventListener('change', syncVisibility);
+          option.append(box, node('span', name), node('span', count.toLocaleString(), 'category-count'));
+          cell.append(option);
+        }
+        title.append(node('span', total.toLocaleString(), 'category-count'));
+        title.type = 'button';
+        title.setAttribute('aria-expanded', 'false');
+        title.setAttribute('aria-controls', row.id);
+        title.addEventListener('click', () => {
+          row.hidden = !row.hidden;
+          title.setAttribute('aria-expanded', String(!row.hidden));
+        });
+        row.append(cell);
+        $('visibility-controls').append(row);
+      }
       function addRow(id, name, master = false) {
-        const row = node('tr'), heading = node('th'), title = node('span', undefined, 'line-name');
+        const categories = placeCategories.get(id);
+        const row = node('tr'), heading = node('th');
+        const title = categories?.size ? node('button', undefined, 'line-name category-toggle') : node('span', undefined, 'line-name');
         heading.scope = 'row';
         if (master) row.className = 'all-row';
         else {
@@ -810,7 +916,12 @@
           swatch.style.background = id === 'walking_routes' ? walkingColor
             : routeColors[id] || marketColors[id] || attractionColors[id] || businessColors[id] || candidateColors[id] || exitColors[id] || unknownColor; title.append(swatch);
         }
-        title.append(node('span', name)); heading.append(title); row.append(heading);
+        title.append(node('span', name));
+        if (id === 'convenience_stores') {
+          const count = entries.filter(entry => entry.ids.includes(id)).length;
+          title.append(node('span', count.toLocaleString(), 'category-count'));
+        }
+        heading.append(title); row.append(heading);
         const boxes = {};
         for (const [kind, label] of [['points', '站點'], ['routes', '路線']]) {
           const cell = node('td'), box = node('input'); box.type = 'checkbox';
@@ -819,34 +930,29 @@
           box.disabled = !master && !entries.some(entry => entry.kind === kind && entry.ids.includes(id));
           box.checked = !box.disabled; boxes[kind] = box; cell.append(box); row.append(cell);
           box.addEventListener('change', () => {
-            if (master) for (const control of controls.values()) if (!control[kind].disabled) control[kind].checked = box.checked;
-            if (kind === 'routes' && (master || id === 'walking_routes')) {
-              for (const entry of walkingEntries.values()) entry.visible = box.checked;
-            }
+            if (master) for (const layerId of controls.keys()) setLayerChecked(layerId, kind, box.checked);
+            else setLayerChecked(id, kind, box.checked);
             syncVisibility();
           });
         }
         $('visibility-controls').append(row);
+        if (categories?.size) addCategoryRow(id, title, categories);
         if (master) Object.assign(masterControls, boxes);
         else controls.set(id, boxes);
       }
       addRow('all', '全部', true);
       const present = new Set(entries.flatMap(entry => entry.ids));
-      for (const id of ['BR', 'R', 'R22A', 'G', 'G03A', 'O', 'BL', 'Y', 'LB', 'A', 'mrt_exits', 'airport_exits', 'night_markets', 'attractions', 'hotels', 'restaurants', 'other']) {
+      for (const id of ['BR', 'R', 'R22A', 'G', 'G03A', 'O', 'BL', 'Y', 'LB', 'A', 'mrt_exits', 'airport_exits', 'night_markets', 'attractions', 'hotels', 'restaurants', 'convenience_stores', 'other']) {
         if (present.has(id)) addRow(id, routeNames[id] || marketNames[id] || attractionNames[id] || businessNames[id] || exitNames[id] || '未分類');
       }
       addRow('walking_routes', '夜市步行路徑');
       const placeLayers = loaded.filter(({ info, data }) => placeGroups[info.id.toLowerCase()] && data);
       if (placeLayers.length) {
         $('candidate-panel').hidden = false;
-        const counts = placeLayers.map(({ info }) => `${info.name} ${info.displayed.toLocaleString()} 筆`).join('、');
-        $('candidate-hint').textContent = `${counts}。景點已統一資料格式與圖示；點擊查看時間、來源與待核對項目。餐廳空心點為下載資料。整份清單尚未全面篩選步行距離。`;
+        $('candidate-hint').textContent = '餐廳空心點為下載資料。景點與餐廳的步行距離尚未全面核對。';
         $('candidate-focus').disabled = !candidateBounds.isValid();
         $('candidate-focus').addEventListener('click', () => {
-          for (const { info } of placeLayers) {
-            const control = controls.get(placeGroups[info.id.toLowerCase()])?.points;
-            if (control) control.checked = true;
-          }
+          for (const { info } of placeLayers) setLayerChecked(placeGroups[info.id.toLowerCase()], 'points', true);
           syncVisibility();
           if (candidateBounds.isValid()) map.fitBounds(candidateBounds, { padding: [40, 40], maxZoom: 16 });
         });
@@ -867,7 +973,7 @@
           `${info.name}：${info.missing_geometry} 筆缺少座標、${info.invalid_geometry} 筆資料無效，未顯示。`).join('；');
       } else if (!tileFailed) $('notice').hidden = true;
       const transitOverlay = window.createTransitOverlay(map, loaded, routeColors);
-      window.setupItineraryQuery(map, transitOverlay).catch(error => {
+      window.setupItineraryQuery(map, transitOverlay, heldPlaceIds).catch(error => {
         $('itinerary-feedback').textContent = `推薦介面載入失敗：${error.message}`;
       });
       document.body.dataset.ready = 'true';

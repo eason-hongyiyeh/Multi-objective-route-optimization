@@ -1,6 +1,6 @@
 # data：地圖資料
 
-這個資料夾存放捷運、出口、夜市、景點、飯店與餐廳資料，由專案根目錄的 `mrt_map.py` 讀取。
+這個資料夾存放捷運、出口、夜市、景點、飯店、餐廳與便利商店資料，由專案根目錄的 `mrt_map.py` 讀取。
 
 
 
@@ -9,7 +9,8 @@
 | [airport_mrt_exits.geojson](airport_mrt_exits.geojson) | 36 | 機場捷運出入口 |
 | [airportmrt.geojson](airportmrt.geojson) | 117 | 機場捷運路線 |
 | [AttractionList_with_fee_and_hours.json](AttractionList_with_fee_and_hours.json) | 3,179 | 原有 31 筆與下載 3,148 筆景點已統一為同一份、相同 15 欄的資料，供地圖與推薦共同使用；檔名不表示每筆都有票價與營業時間。 |
-| [HotelList.json](HotelList.json) | 314 | 飯店／旅宿 |
+| [convenience_stores.geojson](convenience_stores.geojson) | 3,005 | OpenStreetMap 便利商店點位與來源資料，沿捷運站周邊步行路網篩選到 1,500 公尺內。 |
+| [HotelList.json](HotelList.json) | 314 | 旅宿點位、住宿類型、星級與參考房價 |
 | [mrt_exits.geojson](mrt_exits.geojson) | 510 | 捷運出入口 |
 | [mrt_station.geojson](mrt_station.geojson) | 158 | 捷運車站點 |
 | [mrt_tracks.geojson](mrt_tracks.geojson) | 256 | 捷運路線 |
@@ -17,6 +18,10 @@
 | [RestaurantList.json](RestaurantList.json) | 16,896 | 整合原有 17 筆與下載 16,879 筆餐廳。 |
 
 新增或更新資料後，請重新啟動 `python mrt_map.py`，再重新整理網頁。
+
+便利商店使用 [Geofabrik 的臺灣 OSM 快照](https://download.geofabrik.de/asia/taiwan/) 篩選與計算。距離包含兩端接上道路的估算距離，每端最多 35 公尺。無可用出口的站使用現有車站點位，資訊視窗會標明起點。營業時間、地址和電話沿用來源提供的內容。更新資料可使用 [import_convenience_stores.py](../import_convenience_stores.py) 讀取新版 PBF，匯入時需安裝 PyOsmium。
+
+旅宿的 `HotelType` 依 `HotelID` 對照原始清單的 `HotelClasses`，分為國際觀光旅館、一般觀光旅館、一般旅館與民宿。一般旅館的名稱明確時加上 `HotelSubtype`，標示商務旅館、青年旅館／背包客棧或汽車旅館。點地圖上的旅宿可查看這些分類。
 
 餐飲主檔另外有三個分類欄位：`RestaurantType` 是主要類別（含「待分類」）；`ClassificationSource` 是判定方式；`ClassificationEvidence` 列出來源標籤、店名命中詞語或無法分類的原因。分類不會刪除店家，也不會改寫料理、名稱、座標與營業時間。
 
