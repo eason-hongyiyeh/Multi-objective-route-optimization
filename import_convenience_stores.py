@@ -300,6 +300,33 @@ def build_features(network, origins, stores):
     return features, report
 
 
+def retain_store_services(features, output):
+    try:
+        previous, _ = load_geojson(output)
+    except (OSError, ValueError):
+        return {}
+    by_id = {feature.get('id'): feature for feature in previous['features']}
+    service_fields = ('food_supply', 'indoor_seating', 'service_evidence')
+    retained = False
+    for feature in features:
+        older = by_id.get(feature['id'])
+        if (older is None or older['geometry']['type'] != 'Point'
+                or tuple(older['geometry']['coordinates']) != tuple(feature['geometry']['coordinates'])):
+            continue
+        properties = feature['properties']
+        old_properties = older.get('properties') or {}
+        if any(properties.get(key) != old_properties.get(key) for key in ('name', 'brand', 'branch')):
+            continue
+        service_data = {key: old_properties[key] for key in service_fields if key in old_properties}
+        properties.update(service_data)
+        retained = retained or bool(service_data)
+    metadata = previous.get('metadata')
+    source = metadata.get('store_services') if isinstance(metadata, dict) else None
+    if retained and isinstance(source, dict):
+        return {key: source[key] for key in ('checked_on', 'sources', 'method') if key in source}
+    return {}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('extract', type=Path, help='Geofabrik 臺灣 OSM PBF 快照')
@@ -320,6 +347,7 @@ def main():
     features, report = build_features(network, origins, stores)
     if not features:
         raise ValueError('未找到符合步行距離的便利商店，未寫入地圖資料。')
+    store_services = retain_store_services(features, args.output)
     data = {
         'type': 'FeatureCollection',
         'name': 'convenience_stores',
@@ -337,6 +365,8 @@ def main():
         },
         'features': features,
     }
+    if store_services:
+        data['metadata']['store_services'] = store_services
     write_json(args.output, data)
     print(f'已輸出 {len(features):,} 筆：{args.output}', flush=True)
     print(json.dumps(report, ensure_ascii=False))

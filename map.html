@@ -414,6 +414,24 @@
         box.append(node('div', `地址：${p.address || '未提供'}`, 'popup-row'));
         if (p.brand) box.append(node('div', `品牌：${p.brand}`, 'popup-row'));
         if (!p.opening_hours) box.append(node('div', '營業時間：未提供', 'popup-row'));
+        const status = value => value === true ? '有' : value === false ? '無' : '未確認';
+        const food = p.food_supply || {};
+        box.append(node('div', `餐食供應：簡餐 ${status(food.meal)}／點心 ${status(food.snack)}／飲料 ${status(food.drink)}`, 'popup-row'),
+          node('div', `內用座位：${status(p.indoor_seating)}`, 'popup-row'));
+        if (Array.isArray(p.service_evidence) && p.service_evidence.length) {
+          const details = node('details');
+          details.append(node('summary', '查看餐食與座位來源'));
+          for (const source of p.service_evidence) {
+            const row = node('div', source.detail, 'popup-row');
+            if (/^https:\/\//.test(source.url || '')) {
+              const link = node('a', source.name);
+              link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+              row.append(node('span', ' · '), link);
+            }
+            details.append(row);
+          }
+          box.append(details);
+        }
         if (p.coordinate_type === 'osm_area_center') box.append(node('div', '座標為店家範圍的代表點。', 'popup-row'));
         if (/^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/\d+$/.test(p.source_url || '')) {
           const link = node('a', '查看 OpenStreetMap 資料');

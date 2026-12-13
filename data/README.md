@@ -21,6 +21,8 @@
 
 便利商店使用 [Geofabrik 的臺灣 OSM 快照](https://download.geofabrik.de/asia/taiwan/) 篩選與計算。距離包含兩端接上道路的估算距離，每端最多 35 公尺。無可用出口的站使用現有車站點位，資訊視窗會標明起點。營業時間、地址和電話沿用來源提供的內容。更新資料可使用 [import_convenience_stores.py](../import_convenience_stores.py) 讀取新版 PBF，匯入時需安裝 PyOsmium。
 
+便利商店的 `food_supply` 記錄簡餐、點心、飲料，`indoor_seating` 記錄內用座位，`service_evidence` 保留分店服務與來源連結。餐食和座位使用 [全家店舖查詢](https://www.family.com.tw/Marketing/storemap/)、[7-ELEVEN 門市查詢](https://emap.pcsc.com.tw/) 與 OSM 標記核對。官方列出的休憩區或座位區視為有座位，具體位置依分店資料。未確認的欄位使用 `null`。重新匯入時，經緯度與分店資料相同的點位會帶入已補的欄位。
+
 旅宿的 `HotelType` 依 `HotelID` 對照原始清單的 `HotelClasses`，分為國際觀光旅館、一般觀光旅館、一般旅館與民宿。一般旅館的名稱明確時加上 `HotelSubtype`，標示商務旅館、青年旅館／背包客棧或汽車旅館。點地圖上的旅宿可查看這些分類。
 
 餐飲主檔另外有三個分類欄位：`RestaurantType` 是主要類別（含「待分類」）；`ClassificationSource` 是判定方式；`ClassificationEvidence` 列出來源標籤、店名命中詞語或無法分類的原因。分類不會刪除店家，也不會改寫料理、名稱、座標與營業時間。
