@@ -93,8 +93,13 @@ class Router:
         if not routing_target_allowed(target):
             raise ValueError('終點座標無效，或出口尚無已確認的正式座標資料。')
         a, b = origin['geometry']['coordinates'], target['geometry']['coordinates']
+        props = target.get('properties') or {}
+        restaurant = bool(props.get('RestaurantID'))
+        target_limit = self.snap_limit_m
+        if restaurant:
+            target_limit = 1200 if props.get('MallID') else 100
         payload = {
-            'locations': [{'lat':c[1], 'lon':c[0], 'search_cutoff':self.snap_limit_m} for c in (a,b)],
+            'locations': [{'lat':c[1], 'lon':c[0], 'search_cutoff':limit} for c, limit in ((a,self.snap_limit_m),(b,target_limit))],
             'costing':'pedestrian',
             'costing_options':{'pedestrian':{'shortest':True, 'walking_speed':3.6, 'use_ferry':0}},
             'units':'kilometers',
@@ -125,11 +130,13 @@ class Router:
             raise ValueError(f'{feature_name(origin)} → {feature_name(target)} 路線包含渡輪，不能當作純步行')
         coordinates = decode_shape(trip['legs'][0]['shape'])
         offsets = [distance(a, coordinates[0]), distance(b, coordinates[-1])]
-        if max(offsets) > self.snap_limit_m:
+        if offsets[0] > self.snap_limit_m or offsets[1] > target_limit:
             raise ValueError(f'路網吸附距離過大：{offsets}')
         if any(m['travel_mode'] != 'pedestrian' for leg in trip['legs'] for m in leg['maneuvers']):
             raise ValueError('回傳路線包含非步行交通方式')
         meters = round(trip['summary']['length'] * 1000)
+        if restaurant:
+            meters += round(offsets[0] + min(100, offsets[1]))
         result = {'distance_m':meters, 'duration_s':meters / SPEED_MPS,
                   'snap_offsets_m': [round(value, 1) for value in offsets],
                   'geometry':{'type':'LineString', 'coordinates':coordinates}}

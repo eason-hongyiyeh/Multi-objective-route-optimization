@@ -9,9 +9,11 @@ import shutil
 
 from fetch_recommendation_data import read_json, valid_coordinate, write_json
 from classify_restaurants import classify_restaurant
+from restaurant_data import read_floors, write_floors, slim_restaurant
 
 
 ROOT = Path(__file__).resolve().parent
+RETIRED_RESTAURANTS = ('13784533059', '1941188729', '4838087702', '13604832725', '4062833890', '6112308589', '13607223478', '7175334755', '5652745223', '4847249822', '3725707062')
 GROUPS = (
     ('AttractionList_with_fee_and_hours.json', 'AttractionCandidates.json', 'Attractions', 'Attraction'),
     ('RestaurantList.json', 'RestaurantCandidates.json', 'Restaurants', 'Restaurant'),
@@ -95,6 +97,10 @@ def merge_data(root=ROOT, source=None):
     raw_tags = {f"{r.get('type')}/{r.get('id')}": r.get('tags') or {}
                 for r in raw['elements'] if isinstance(r, dict)}
     pending, summary = {}, {}
+    folder = root / 'data'
+    floor_path = folder / 'restaurant_floors.csv'
+    old_floors = read_floors(folder)
+    floors = old_floors.copy()
     for filename, candidate, key, prefix in GROUPS:
         path, candidate_path = root / 'data' / filename, source / candidate
         original, incoming = read_json(path), read_json(candidate_path)
@@ -103,11 +109,25 @@ def merge_data(root=ROOT, source=None):
         if incoming.get('fetch_status') not in (None, 'complete'):
             raise ValueError(f'{candidate} 尚未完成下載。')
         relative = candidate_path.relative_to(root).as_posix()
-        rows, duplicates = merge_records(original[key], incoming[key], prefix, relative, raw_tags)
+        additions = incoming[key]
+        if prefix == 'Restaurant':
+            retired = {'Restaurant_OSM_node_' + value for value in RETIRED_RESTAURANTS}
+            additions = [item for item in additions if item.get('RestaurantID') not in retired]
+        rows, duplicates = merge_records(original[key], additions, prefix, relative, raw_tags)
         if prefix == 'Restaurant':
             for row in rows:
                 osm_id = '/'.join(row['RestaurantID'].split('_')[-2:])
                 row.update(classify_restaurant(row, raw_tags.get(osm_id, {})))
+                if row.get('OSMLevel') not in (None, ''):
+                    floors.setdefault(row['RestaurantID'], str(row['OSMLevel']))
+                if row.get('PossibleDuplicateIDs'):
+                    others = [value for value in row['PossibleDuplicateIDs'] if value not in retired]
+                    if others:
+                        row['PossibleDuplicateIDs'] = others
+                    else:
+                        row.pop('PossibleDuplicateIDs')
+                        row['DataIssues'] = [v for v in row.get('DataIssues', []) if v != 'possible_duplicate']
+                slim_restaurant(row)
         output = deepcopy(original)
         output[key] = [normalize_attraction(row) for row in rows] if prefix == 'Attraction' else rows
         original_metadata = {k: output.pop(k) for k in ('ProviderID', 'UpdateInterval') if k in output}
@@ -123,7 +143,7 @@ def merge_data(root=ROOT, source=None):
         summary[key] = {'original': len(original[key]), 'incoming': len(incoming[key]),
                         'merged': len(rows), 'duplicate_ids': duplicates}
     backup = None
-    if pending:
+    if pending or floors != old_floors:
         stamp = datetime.now(timezone(timedelta(hours=8))).strftime('%Y%m%d_%H%M%S_%f')
         backup = root / 'imports' / 'integration_backups' / stamp
         backup.mkdir(parents=True, exist_ok=False)
@@ -131,6 +151,10 @@ def merge_data(root=ROOT, source=None):
             shutil.copy2(path, backup / path.name)
         write_json(backup / 'merge_report.json', {'source': source.relative_to(root).as_posix(),
                                                  'groups': summary, 'status': 'prepared'})
+        if floors != old_floors:
+            if floor_path.exists():
+                shutil.copy2(floor_path, backup / floor_path.name)
+            write_floors(folder, floors)
         for path, output in pending.items():
             write_json(path, output)
         write_json(backup / 'merge_report.json', {'source': source.relative_to(root).as_posix(),

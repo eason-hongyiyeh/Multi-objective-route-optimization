@@ -1,6 +1,8 @@
 """從臺灣 OSM 快照匯入可由捷運步行抵達的便利商店。"""
 
 import argparse
+import csv
+import tempfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from heapq import heappop, heappush
@@ -97,12 +99,12 @@ class WalkingNetwork:
             for row in range(math.floor(bottom / CELL_M), math.floor(top / CELL_M) + 1):
                 self.cells[col, row].append(index)
 
-    def snap(self, point):
+    def snap(self, point, limit=SNAP_LIMIT_M):
         x, y = project(point)
-        extent = (range(math.floor((x - SNAP_LIMIT_M) / CELL_M),
-                        math.floor((x + SNAP_LIMIT_M) / CELL_M) + 1),
-                  range(math.floor((y - SNAP_LIMIT_M) / CELL_M),
-                        math.floor((y + SNAP_LIMIT_M) / CELL_M) + 1))
+        extent = (range(math.floor((x - limit) / CELL_M),
+                        math.floor((x + limit) / CELL_M) + 1),
+                  range(math.floor((y - limit) / CELL_M),
+                        math.floor((y + limit) / CELL_M) + 1))
         edges = {edge for col in extent[0] for row in extent[1] for edge in self.cells.get((col, row), ())}
         best = None
         for index in edges:
@@ -112,7 +114,7 @@ class WalkingNetwork:
             dx, dy = x2 - x1, y2 - y1
             fraction = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (length * length)))
             offset = math.hypot(x - (x1 + fraction * dx), y - (y1 + fraction * dy))
-            if offset <= SNAP_LIMIT_M and (best is None or (offset, index) < (best.offset_m, best.edge)):
+            if offset <= limit and (best is None or (offset, index) < (best.offset_m, best.edge)):
                 best = Snap(index, fraction * length, offset)
         return best
 
@@ -123,11 +125,11 @@ class WalkingNetwork:
         if (forward if from_origin else backward) or snap.along_m == length:
             yield end, snap.offset_m + length - snap.along_m
 
-    def distances(self, origins):
+    def distances(self, origins, limit=MAX_WALK_M):
         best, queue = {}, []
 
         def visit(node, meters, source):
-            if meters <= MAX_WALK_M and (meters, source) < best.get(node, (math.inf, -1)):
+            if meters <= limit and (meters, source) < best.get(node, (math.inf, -1)):
                 best[node] = (meters, source)
                 heappush(queue, (meters, source, node))
 
@@ -224,7 +226,17 @@ def read_extract(osmium, path, network):
     return stores, timestamp
 
 
-def build_features(network, origins, stores):
+def full_store_name(name, branch):
+    if not branch or branch.casefold() in name.casefold():
+        return name
+    prefix = '全家' if name == '全家便利商店' else name
+    if branch.casefold().startswith(prefix.casefold()):
+        return branch
+    separator = ' ' if prefix.isascii() else ''
+    return prefix + separator + branch
+
+
+def snap_stations(network, origins):
     snapped, origin_codes, exit_codes = {}, set(), set()
     for index, origin in enumerate(origins):
         codes = origin['station_codes']
@@ -238,11 +250,31 @@ def build_features(network, origins, stores):
                 exit_codes.update(codes)
     if not snapped:
         raise ValueError('捷運出口和車站都無法接上步行路網。')
-    distances = network.distances(snapped)
-    origins_by_edge = defaultdict(list)
+    station_snaps = defaultdict(dict)
     for index, snap in snapped.items():
-        origins_by_edge[snap.edge].append((index, snap))
+        station_snaps[tuple(origins[index]['station_codes'])][index] = snap
 
+    return station_snaps, origin_codes, exit_codes
+
+
+def station_walks(network, origins, station_snaps, store_snaps, limit):
+    walks = []
+    for codes, starts in station_snaps.items():
+        distances = network.distances(starts, limit)
+        origins_by_edge = defaultdict(list)
+        for index, snap in starts.items():
+            origins_by_edge[snap.edge].append((index, snap))
+        for store_id, snap in store_snaps.items():
+            meters, source = network.nearest(snap, distances, origins_by_edge)
+            if meters <= limit:
+                for code in codes:
+                    walks.append((code, origins[source]['name'], store_id, round(meters, 1)))
+    return walks
+
+
+def build_features(network, origins, stores):
+    station_snaps, origin_codes, exit_codes = snap_stations(network, origins)
+    store_snaps = {}
     features, excluded, exact_points = [], Counter(), set()
     for osm_id, (point, tags) in sorted(stores.items(), key=lambda item: item[0]):
         brand = (tags.get('brand:zh-Hant') or tags.get('brand:zh') or tags.get('brand', '')).strip()
@@ -261,11 +293,6 @@ def build_features(network, origins, stores):
         if not snap:
             excluded['no_nearby_walkable_road'] += 1
             continue
-        meters, source = network.nearest(snap, distances, origins_by_edge)
-        if meters > MAX_WALK_M:
-            excluded['no_route_within_1500_m'] += 1
-            continue
-        origin = origins[source]
         branch = tags.get('branch', '').strip()
         signature = (point, name.casefold(), branch.casefold())
         if signature in exact_points:
@@ -275,29 +302,36 @@ def build_features(network, origins, stores):
         address = tags.get('addr:full') or ''.join(tags.get(key, '') for key in (
             'addr:city', 'addr:district', 'addr:street', 'addr:housenumber'))
         properties = {
-            'name': name,
+            'name': full_store_name(name, branch),
             'brand': brand,
-            'branch': branch,
             'address': address,
             'opening_hours': tags.get('opening_hours', ''),
-            'phone': tags.get('contact:phone') or tags.get('phone', ''),
-            'coordinate_type': 'osm_node' if osm_id.startswith('node/') else 'osm_area_center',
-            'source_url': 'https://www.openstreetmap.org/' + osm_id,
-            'walk_origin': origin['name'],
-            'walk_origin_type': origin['kind'],
-            'station_codes': origin['station_codes'],
-            'walk_distance_m': round(meters, 1),
-            'origin_snap_m': round(snapped[source].offset_m, 1),
-            'store_snap_m': round(snap.offset_m, 1),
+            'food_supply': {'meal': None, 'snack': None, 'drink': None},
+            'indoor_seating': None,
         }
+        store_snaps[osm_id] = snap
         features.append({'type': 'Feature', 'id': osm_id, 'properties': properties,
                          'geometry': {'type': 'Point', 'coordinates': point}})
+    walks = station_walks(network, origins, station_snaps, store_snaps, MAX_WALK_M)
+    reachable = {row[2] for row in walks}
+    excluded['no_route_within_1500_m'] = len(features) - len(reachable)
+    features = [f for f in features if f['id'] in reachable]
     all_codes = {code for origin in origins for code in origin['station_codes']}
     report = {'candidate_count': len(stores), 'excluded': dict(excluded),
               'station_codes_with_exit': len(exit_codes),
               'station_codes_with_walk_origin': len(origin_codes),
               'station_codes_without_walk_origin': sorted(all_codes - origin_codes)}
-    return features, report
+    return features, report, walks
+
+
+def write_walks(path, walks, id_column='store_id'):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8-sig', newline='',
+                                     dir=path.parent, delete=False) as handle:
+        writer = csv.writer(handle, lineterminator='\n')
+        writer.writerow(('station_code', 'walk_origin', id_column, 'walk_distance_m'))
+        writer.writerows(sorted(walks, key=lambda row: (row[2], row[3], row[0])))
+    Path(handle.name).replace(path)
 
 
 def retain_store_services(features, output):
@@ -306,7 +340,7 @@ def retain_store_services(features, output):
     except (OSError, ValueError):
         return {}
     by_id = {feature.get('id'): feature for feature in previous['features']}
-    service_fields = ('food_supply', 'indoor_seating', 'service_evidence')
+    service_fields = ('food_supply', 'indoor_seating')
     retained = False
     for feature in features:
         older = by_id.get(feature['id'])
@@ -315,7 +349,8 @@ def retain_store_services(features, output):
             continue
         properties = feature['properties']
         old_properties = older.get('properties') or {}
-        if any(properties.get(key) != old_properties.get(key) for key in ('name', 'brand', 'branch')):
+        old_name = full_store_name(old_properties.get('name') or '', old_properties.get('branch') or '')
+        if properties.get('brand') != old_properties.get('brand') or properties.get('name') != old_name:
             continue
         service_data = {key: old_properties[key] for key in service_fields if key in old_properties}
         properties.update(service_data)
@@ -331,7 +366,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('extract', type=Path, help='Geofabrik 臺灣 OSM PBF 快照')
     parser.add_argument('--output', type=Path, default=ROOT / 'data' / 'convenience_stores.geojson')
+    parser.add_argument('--walks-output', type=Path, help='車站與便利商店步行關係 CSV')
     args = parser.parse_args()
+    walks_path = args.walks_output or (ROOT / 'walking' / 'station_convenience.csv'
+        if args.output.resolve() == ROOT / 'data' / 'convenience_stores.geojson'
+        else args.output.with_suffix('.csv'))
+    if walks_path.resolve() == args.output.resolve():
+        parser.error('步行表和店家檔案需使用不同路徑。')
     try:
         import osmium
     except ImportError:
@@ -344,7 +385,7 @@ def main():
     print(f'讀取 OSM 路網與店家：{args.extract.name}', flush=True)
     stores, timestamp = read_extract(osmium, args.extract, network)
     print(f'已載入 {len(network.edges):,} 條步行路段、{len(stores):,} 筆便利商店候選。', flush=True)
-    features, report = build_features(network, origins, stores)
+    features, report, walks = build_features(network, origins, stores)
     if not features:
         raise ValueError('未找到符合步行距離的便利商店，未寫入地圖資料。')
     store_services = retain_store_services(features, args.output)
@@ -367,7 +408,9 @@ def main():
     }
     if store_services:
         data['metadata']['store_services'] = store_services
+    write_walks(walks_path, walks)
     write_json(args.output, data)
+    print(f'已輸出 {len(walks):,} 筆步行關係：{walks_path}', flush=True)
     print(f'已輸出 {len(features):,} 筆：{args.output}', flush=True)
     print(json.dumps(report, ensure_ascii=False))
 

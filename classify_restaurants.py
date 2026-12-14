@@ -8,6 +8,7 @@ import re
 import shutil
 import unicodedata
 
+from restaurant_data import slim_restaurant
 from fetch_recommendation_data import read_json, write_json
 
 
@@ -157,6 +158,8 @@ def classify_data(root=ROOT, dry_run=False):
         osm_id = '/'.join(str(row['RestaurantID']).split('_')[-2:])
         row.update(classify_restaurant(row, tags.get(osm_id, {})))
     summary = summarize(output['Restaurants'])
+    for row in output['Restaurants']:
+        slim_restaurant(row)
     backup = None
     if not dry_run and output != document:
         stamp = datetime.now(timezone(timedelta(hours=8))).strftime('%Y%m%d_%H%M%S_%f')

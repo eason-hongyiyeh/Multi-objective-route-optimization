@@ -27,6 +27,15 @@ CATEGORIES = {
 DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 
 
+def floor_count(level):
+    if level is None:
+        return 0
+    levels = {'B1': '-1', '1F': '0', '1~2': '1;2'}.get(str(level), str(level)).split(';')
+    if not all(re.fullmatch(r'-?[0-9]+(?:[.]0+)?', value) for value in levels):
+        return None
+    return min(abs(int(value.split('.')[0])) for value in levels)
+
+
 def opening_status(text, arrival, stay_seconds, holiday=False):
     """只判斷可完整解析的基本 OSM 時段，其餘回傳 unknown。"""
     text = str(text or '').strip()
@@ -120,13 +129,16 @@ class ItineraryPlanner:
                 osm_key = '/'.join(str(record_id).split('_')[-2:])
                 coordinate_type = p.get('CoordinateType') or ('osm_bbox_center' if '_OSM_way_' in record_id or '_OSM_relation_' in record_id else 'point')
                 level = p.get('OSMLevel')
-                if coordinate_type in ('osm_bbox_center', 'osm_area_unverified') or (level is not None and str(level) not in ('0', '0.0')):
+                if kind == 'attraction' and (coordinate_type in ('osm_bbox_center', 'osm_area_unverified')
+                        or (level is not None and str(level) not in ('0', '0.0'))):
+                    continue
+                if kind == 'restaurant' and floor_count(level) is None:
                     continue
                 if 'possible_duplicate' in p.get('DataIssues', []):
                     continue
                 category = p.get('Category', '')
                 self.places[kind].append({'id': record_id, 'name': str(name).strip(), 'lat': lat, 'lon': lon,
-                    'category': category, 'hours': p.get('ServiceTimeInfo', ''),
+                    'floors': floor_count(level), 'category': category, 'hours': p.get('ServiceTimeInfo', ''),
                     'cuisine': p.get('Cuisine', ''), 'source_url': p.get('SourceURL') or
                     (f'https://www.openstreetmap.org/{osm_key}' if '_OSM_' in record_id else ''),
                     'feature': feature})
@@ -285,7 +297,7 @@ class ItineraryPlanner:
         food_words = {'牛肉麵': ['beef_noodle'], '拉麵': ['ramen'], '日式': ['japanese'],
                       '素食': ['vegetarian', 'vegan'], '早餐': ['breakfast'], '台式': ['taiwanese']}
         restaurants = [p for p in area_places['restaurant']
-                       if not food or any(term in (p['name']+' '+p['cuisine']).casefold()
+                       if not food or any(term in (p['name']+' '+p['cuisine']+' '+p['feature']['properties'].get('MallName', '')).casefold()
                                           for term in [food, *food_words.get(food, [])])]
         if not attractions or not restaurants:
             missing = '、'.join(label for label, rows in [('景點', attractions), ('餐廳', restaurants)] if not rows)
@@ -370,6 +382,9 @@ class ItineraryPlanner:
                 second = walk(attraction, restaurant)
                 if not second:
                     continue
+                floor_s = restaurant.get('floors', 0) * (120 if values.get('stairs') == '1' else 10)
+                if floor_s:
+                    second = dict(second, floor_s=floor_s, duration_s=second['duration_s'] + floor_s)
                 meal_at = visit_at + timedelta(seconds=visit_s+second['duration_s'])
                 restaurant_status = opening_status(restaurant['hours'], meal_at, meal_s, holiday == '1')
                 if restaurant_status == 'closed_per_data':
@@ -411,7 +426,7 @@ class ItineraryPlanner:
                           '目前使用本機條件推薦，尚未連接學校 LLM。',
                           '營業時間依 OSM 資料判讀，未由店家再次確認；無法判讀者標示待確認，請出發前核對。',
                           '步行採 OSM / Valhalla 路網、每秒 1 公尺；未含紅綠燈、排隊與地點內部動線。',
-                          '道路起終點最多吸附 35 公尺；步行目的地為現有點位，仍需核對實際入口。',
+                          '出口與景點接路上限 35 公尺，餐廳接路估算最多計 100 公尺，商場內路線及入口尚未核對。',
                           exit_note,
                           '出站、景點停留與用餐時間為表單設定的預留時間；總時間不含回程。',
                           '只提供捷運票價，餐費與景點門票尚未估算。',

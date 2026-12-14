@@ -91,7 +91,7 @@ window.setupItineraryQuery = async function (map, routeUI, heldPlaceIds = new Se
         .bindTooltip(node('span', labels[i]), { permanent: true, direction: 'top' }).bindPopup(popup).addTo(overlay);
     }
     for (const [index, walk] of result.walks.entries()) {
-      const description = `${walk.from_name} → ${walk.to_name}：${walk.distance_m.toLocaleString()} 公尺 · ${minutes(walk.duration_s)}`;
+      const description = `${walk.from_name} → ${walk.to_name}：${walk.distance_m.toLocaleString()} 公尺 · ${minutes(walk.duration_s)}${walk.floor_s ? '（含樓層移動 ' + minutes(walk.floor_s) + '）' : ''}`;
       L.geoJSON(walk.geometry, { style: { pane: 'itinerary', color: '#0891B2', weight: 5, dashArray: '7 5' } })
         .bindTooltip(node('span', description)).addTo(overlay);
       const place = index === 0 ? result.attraction : result.restaurant;
@@ -183,6 +183,7 @@ window.setupItineraryQuery = async function (map, routeUI, heldPlaceIds = new Se
         const params = new URLSearchParams({ origin: labels.get(el('itinerary-origin').value.trim()) || el('itinerary-origin').value.trim(),
           destination: labels.get(el('itinerary-destination').value.trim()) || el('itinerary-destination').value.trim(),
           departure_at: el('itinerary-departure').value, holiday: el('itinerary-holiday').checked ? '1' : '0',
+          stairs: el('itinerary-stairs')?.checked ? '1' : '0',
           fare_mode: 'stored_value',
           preference: el('itinerary-preference').value, food: el('itinerary-food').value,
           budget_min: el('itinerary-budget').value, visit_min: el('itinerary-visit').value,

@@ -1,5 +1,6 @@
 """讀取 data/ 的整合資料，啟動本機互動地圖。"""
 import argparse
+import csv
 from collections import Counter
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -9,6 +10,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 import webbrowser
 from calculate_market_walks import fingerprint, MAX_WALK_SECONDS
+from restaurant_data import attach_details
 from route_planner import QueryError, RoutePlanner
 from itinerary_planner import ItineraryPlanner
 
@@ -96,6 +98,8 @@ def load_point_list(path):
         source = json.load(handle)
     if not isinstance(source, dict) or not isinstance(source.get(array_name), list):
         raise ValueError(f'{TITLES[path.name]} JSON 需要包含 {array_name} 陣列。')
+    if array_name == 'Restaurants':
+        attach_details(path.parent, source[array_name])
     features = []
     for record in source[array_name]:
         if not isinstance(record, dict):
@@ -139,6 +143,21 @@ def filter_geojson(source):
     return {**source, 'features': kept}, counts
 
 
+def store_walks(path, id_column='store_id', limit=1500):
+    grouped = {}
+    with path.open(encoding='utf-8-sig', newline='') as handle:
+        for row in csv.DictReader(handle):
+            meters = float(row['walk_distance_m'])
+            if not 0 <= meters <= limit:
+                raise ValueError('店家步行距離超出範圍')
+            routes = grouped.setdefault(row[id_column], {})
+            key = (meters, row['walk_origin'])
+            routes.setdefault(key, []).append(row['station_code'])
+    return {store: [{'origin': name, 'codes': codes, 'meters': meters}
+                    for (meters, name), codes in sorted(routes.items())]
+            for store, routes in grouped.items()}
+
+
 def build_resources(data_dir=ROOT / 'data'):
     data_dir = Path(data_dir).resolve()
     if not data_dir.is_dir():
@@ -164,6 +183,14 @@ def build_resources(data_dir=ROOT / 'data'):
         if path.name.lower() not in DERIVED_EXIT_FILES:
             layers.append(info)
     resources['/layers.json'] = json.dumps({'layers': layers}, ensure_ascii=False).encode('utf-8')
+    for endpoint, filename, key, limit in (
+            ('/store-walks.json', 'station_convenience.csv', 'store_id', 1500),
+            ('/restaurant-walks.json', 'station_restaurants.csv', 'restaurant_id', 1200)):
+        try:
+            stores = store_walks(data_dir.parent / 'walking' / filename, key, limit)
+        except (OSError, ValueError, KeyError, TypeError, csv.Error):
+            stores = {}
+        resources[endpoint] = json.dumps(stores, ensure_ascii=False).encode('utf-8')
     walks = {'results': [], 'status': '步行資料尚未建立。'}
     walking_path = ROOT / 'walking' / 'market_stations.json'
     if walking_path.exists():
