@@ -1,0 +1,35 @@
+﻿restaurant_id,restaurant_name,result,location,reason,source_url
+Restaurant_OSM_node_12511857364,FOOD PAVILION Ⅲ,商場內,華泰名品城,位於華泰名品城範圍，園區圖列出三期美食廣場。,https://www.gloriaoutlets.com/files/GO_CenterMap/CM_Download/MAP202501.pdf
+Restaurant_OSM_node_3426843130,HOYII 北車站,商場內,HOYII 北車站,忠孝西路一段 36 號的美食商場，不是站前地下街。,https://howlife.cna.com.tw/life/20150320s002.aspx
+Restaurant_OSM_way_655884914,PIER5 大稻埕碼頭河岸特區,保留,延平河濱公園,碼頭河岸餐飲區。,https://www.openstreetmap.org/way/349570048
+Restaurant_OSM_node_3205690740,中國信託美食街,商場內,中國信託金融園區商場,座標在園區內，官方樓層導覽列有商場餐飲。,https://www.ctbcfinancialpark.com/Shop/Floor
+Restaurant_OSM_way_366345861,仁園,保留,輔仁大學,校園內，來源標示 3 樓。,https://www.openstreetmap.org/relation/10830273
+Restaurant_OSM_node_3219711435,六教美食街,保留,臺北科技大學,第六教學大樓。,https://www.openstreetmap.org/way/283887803
+Restaurant_OSM_node_7153752246,北科大餐廳,保留,臺北科技大學,學生宿舍範圍。,https://www.openstreetmap.org/way/668195918
+Restaurant_OSM_node_3881457566,南陽美食廣場,保留,南陽美食廣場,未比對到四類場域，距最近的站前地下街外框約 132 公尺。,https://www.openstreetmap.org/node/3881457566
+Restaurant_OSM_node_738612589,台科大第一學生餐廳,保留,臺灣科技大學,學生活動中心。,https://www.openstreetmap.org/way/202164133
+Restaurant_OSM_node_5827513654,台科大第三學生餐廳,保留,臺灣科技大學,校園範圍。,https://www.openstreetmap.org/relation/5355856
+Restaurant_OSM_way_542047446,地下學生餐廳,保留,學生宿舍,學生宿舍地下一樓，不能只依地下樓層判作地下街。,https://www.openstreetmap.org/way/229885665
+Restaurant_OSM_node_738612564,大一女美食餐廳,保留,臺灣大學,大一女舍，位於公館夜市外。,https://www.openstreetmap.org/way/191350744
+Restaurant_OSM_way_640937392,女九餐廳,保留,臺灣大學,校園內的宿舍餐飲。,https://www.openstreetmap.org/relation/4007738
+Restaurant_OSM_node_2698212019,學一舍地餐,保留,男一舍,師大路 9 號地下一樓，宿舍餐廳。,https://www.openstreetmap.org/way/604255427
+Restaurant_OSM_relation_8347284,微風台北車站二樓美食區店家,商場內,微風台北車站,OSM 位置及營運單位指向車站二樓微風食尚廣場。,https://www.openstreetmap.org/relation/8347284
+Restaurant_OSM_node_4165417916,心園,保留,輔仁大學,校園內地下一樓。,https://www.openstreetmap.org/relation/10830273
+Restaurant_OSM_node_3568467100,悅香亭美食餐廳,保留,台北世界貿易中心,展覽大樓二樓，未判作商場。,https://www.openstreetmap.org/way/137077752
+Restaurant_OSM_way_772708557,慈聖宮前攤商,保留,慈聖宮前,廟前攤商，未比對到四類場域。,https://www.openstreetmap.org/way/772708557
+Restaurant_OSM_node_3703245244,文園,保留,輔仁大學,校園文舍學苑。,https://www.openstreetmap.org/relation/10830273
+Restaurant_OSM_node_6155329944,明日之星美食廣場,保留,明日之星,位於住宅大樓範圍，沒有大型商場的依據。,https://www.openstreetmap.org/way/431650315
+Restaurant_OSM_node_12198761191,東森廣場,商場內,中和東森廣場,景平路一樓的東森廣場，與台北車站 K 區地下街不同。,https://etg-wp.azurewebsites.net/?p=18937
+Restaurant_OSM_node_2122373339,樂智樓廣場,保留,樂智樓,原始別名為學生餐廳。,https://www.openstreetmap.org/way/202262794
+Restaurant_OSM_node_13198137458,波麗士美食廣場,保留,臺北市政府警察局,延平南路 96 號地下二樓，位於西門地下街外。,https://www.openstreetmap.org/way/232326523
+Restaurant_OSM_node_5203769872,理園,保留,輔仁大學,校園格物學苑。,https://www.openstreetmap.org/relation/10830273
+Restaurant_OSM_node_8441425937,環球購物中心南港車站美食街,商場內,環球購物中心南港車站,座標在南港車站，官方列有 B1 美食街。,https://www.twglobalmall.com/branch/8/9
+Restaurant_OSM_node_3984004251,統一超商美食廣場,保留,臺灣桃園國際機場,機場範圍內，來源為 B1，沒有地下街的依據。,https://www.openstreetmap.org/relation/19784610
+Restaurant_OSM_node_9774039370,綠光庭園,保留,臺北科技大學,光華館。,https://www.openstreetmap.org/way/283887806
+Restaurant_OSM_node_6586086968,蘆洲美食街,待確認,蘆洲早夜市附近,距夜市圖形外緣約 4 公尺，靠近成功路，未確認歸屬，暫時保留。,https://www.newtaipeimarket.ntpc.gov.tw/tc/mapDetail.aspx?chk=43db6c9a-15e4-4a9d-87d1-1d9f94caa6ba&id=66&mid=26&param=pn%3D1%26cid%3D41%26mid%3D26%26id%3D74
+Restaurant_OSM_node_12800160200,豐味涼拌手撕雞,夜市內,南機場夜市,臺北市食材登錄平台的南機場夜市名單有同名攤商，位置也在中華路二段 309 巷附近。,https://foodtracer.health.gov.taipei/UniPages/CustPageView?fid=8cd4e2c6-ee6a-486b-b827-27dad0f85b3e&market_id=TPB1&mid=ae7e0dd6-468a-4acd-83eb-9e708c9e6073
+Restaurant_OSM_way_366345831,輔園,保留,輔仁大學,校園範圍。,https://www.openstreetmap.org/relation/10830273
+Restaurant_OSM_way_254453771,遼寧街夜市,夜市內,遼寧街夜市,與夜市主檔共用同一 OSM 物件，僅在夜市圖層顯示。,https://www.openstreetmap.org/way/254453771
+Restaurant_OSM_node_4540676893,風城食堂,保留,內湖高中,學校 A 棟。,https://www.openstreetmap.org/way/278135978
+Restaurant_OSM_node_10118380493,鶯歌美食廣場,保留,鶯歌公有市場,建國路 108 號二樓為公有市場美食廣場，未列為老街或夜市。,https://www.newtaipeimarket.ntpc.gov.tw/tc/mapDetail.aspx?chk=622431df-03d0-4e83-b0cb-33872dfd9d48&id=10&mid=26&param=pn%3D1%26cid%3D36%26mid%3D26%26id%3D60
+Restaurant_OSM_node_3128750245,龍山商場美食街,商場內,龍山商場,萬華區行政中心內的公有龍山商場。,https://www.tcma.gov.taipei/News_Content.aspx?n=1A4C7120ABFD0F9F&s=BBC9E4A93B1D619E&sms=26C5BF03E7963F4E

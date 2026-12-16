@@ -102,7 +102,10 @@ class MergeTests(unittest.TestCase):
         summary, backup = merge.merge_data(root)
         self.assertTrue(all(s['merged'] == 2 for s in summary.values()))
         attractions = json.loads((root / 'data' / merge.GROUPS[0][0]).read_text(encoding='utf-8'))['Attractions']
-        self.assertTrue(all(set(row) == set(merge.ATTRACTION_DEFAULTS) for row in attractions))
+        for row in attractions:
+            self.assertEqual(row, merge.compact_attraction(merge.normalize_attraction(row)))
+            self.assertTrue({'AttractionID', 'AttractionName', 'PositionLat', 'PositionLon'} <= row.keys())
+            self.assertFalse({'ImportSource', 'NearbyStationIDs', 'SourceURL'} & row.keys())
         for name, original in original_bytes.items():
             self.assertEqual((backup / name).read_bytes(), original)
         first = {name: (root / 'data' / name).read_bytes() for name in original_bytes}

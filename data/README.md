@@ -1,14 +1,22 @@
 # data：地圖資料
 
-這個資料夾存放捷運、出口、夜市、景點、飯店、餐廳與便利商店資料，由專案根目錄的 `mrt_map.py` 讀取。
+這個資料夾存放捷運資料及周邊十類地點。地圖用 [出口步行索引](../walking/place_access.json) 篩選 1,200 公尺內的資料。原始主檔的筆數可能大於畫面顯示數。
 
 
 
 | 檔案 | 筆數 | 內容與用途 |
 | --- | ---: | --- |
+| [mall_areas.geojson](mall_areas.geojson) | 53 | 可達的大型商場範圍，以 `id` 連接 malls.csv。 |
+| [shopping_districts.geojson](shopping_districts.geojson) | 21 | 每個商圈都有標記與封閉範圍，地圖以虛線標示估算邊界。 |
+| [old_streets.geojson](old_streets.geojson) | 4 | 鶯歌陶瓷老街、三峽老街、剝皮寮歷史街區及淡水老街。淡水顯示道路線段。 |
+| [underground_malls.geojson](underground_malls.geojson) | 6 | 每個地下街保留範圍和 `entrances` 出入口陣列，共 75 個點。 |
+| [fuel_stations.geojson](fuel_stations.geojson) | 145 | 加油站位置、名稱及營業時間。127 筆有時間，18 筆未知。 |
+| [night_market_areas.json](night_market_areas.json) | 15 | 以夜市 ID 查 14 個面及 1 組路段，供夜市圖層疊圖。 |
+| [restaurant_venues.csv](restaurant_venues.csv) | 1,875 | 依場域範圍、既有商場關聯和夜市 OSM 編號比對的餐飲與場域關聯。同一家店可對應多個場域。 |
+| [food_court_review.csv](food_court_review.csv) | 34 | 地圖原列美食街的逐筆核對結果、地點、判斷依據及來源。 |
 | [airport_mrt_exits.geojson](airport_mrt_exits.geojson) | 36 | 機場捷運出入口 |
 | [airportmrt.geojson](airportmrt.geojson) | 117 | 機場捷運路線 |
-| [AttractionList_with_fee_and_hours.json](AttractionList_with_fee_and_hours.json) | 3,179 | 原有 31 筆與下載 3,148 筆景點已統一為同一份、相同 15 欄的資料，供地圖與推薦共同使用；檔名不表示每筆都有票價與營業時間。 |
+| [AttractionList_with_fee_and_hours.json](AttractionList_with_fee_and_hours.json) | 3,174 | 5 組同名景點各保留一筆，固定 7 欄，供地圖與推薦共同使用；檔名不表示每筆都有票價與營業時間。 |
 | [convenience_stores.geojson](convenience_stores.geojson) | 3,005 | OpenStreetMap 便利商店點位與來源資料，沿捷運站周邊步行路網篩選到 1,500 公尺內。 |
 | [HotelList.json](HotelList.json) | 314 | 旅宿點位、住宿類型、星級與參考房價 |
 | [mrt_exits.geojson](mrt_exits.geojson) | 510 | 捷運出入口 |
@@ -28,19 +36,32 @@
 
 便利商店的 `food_supply` 記錄簡餐、點心、飲料，`indoor_seating` 記錄內用座位。餐食和座位使用 [全家店舖查詢](https://www.family.com.tw/Marketing/storemap/)、[7-ELEVEN 門市查詢](https://emap.pcsc.com.tw/) 與 OSM 標記核對。官方列出的休憩區或座位區視為有座位，具體位置依分店資料。未確認的欄位使用 `null`。重新匯入時，經緯度與分店資料相同的點位會帶入已補的欄位。
 
-旅宿的 `HotelType` 依 `HotelID` 對照原始清單的 `HotelClasses`，分為國際觀光旅館、一般觀光旅館、一般旅館與民宿。一般旅館的名稱明確時加上 `HotelSubtype`，標示商務旅館、青年旅館／背包客棧或汽車旅館。點地圖上的旅宿可查看這些分類。
+旅宿只使用 `HotelType` 分類。原始類別為國際觀光旅館、一般觀光旅館、一般旅館與民宿。一般旅館若可從名稱辨識住宿形式，則改列為商務旅館、青年旅館／背包客棧或汽車旅館。
 
 餐廳的 `RestaurantType` 是主要類別（含「待分類」），`Cuisine` 是料理標籤。透過 `RestaurantID` 查詢 [餐廳步行表](../walking/station_restaurants.csv) 的 `restaurant_id`。原始下載檔的 `NearbyStationIDs` 只用於直線範圍統計。
 
 [餐飲分類程式](../classify_restaurants.py) 以來源標籤及店名分類，未確認營業狀態與入口。重新分類時會重新判斷類別。
 
-景點、餐廳各只有一份地圖主檔，推薦功能也使用這兩份清單。景點的 `ImportSource` 表示下載來源檔。地圖、推薦與步行程式讀取時透過 `restaurant_data.py` 合併樓層與商場關係。`CoordinateType` 僅景點保留。載入後才加入 OSMLevel、MallName 和 MallID，DataIssues 保留待確認事項。`MergedImports` 記錄下載來源、授權及檔案雜湊；原本主檔的提供者資訊留在 `OriginalMetadata`，不套用到所有 OSM 資料。
+景點、餐廳各只有一份地圖主檔，推薦功能也使用這兩份清單。景點下載來源記錄於 `MergedImports`。地圖、推薦與步行程式讀取時透過 `restaurant_data.py` 合併樓層與商場關係。餐廳載入後才加入 OSMLevel、MallName 和 MallID，DataIssues 保留待確認事項。`MergedImports` 記錄下載來源、授權及檔案雜湊；原本主檔的提供者資訊留在 `OriginalMetadata`，不套用到所有 OSM 資料。
 
-景點統一欄位：`AttractionID`（唯一 ID）、`AttractionName`（名稱）、`PositionLat`／`PositionLon`（緯度／經度）、`Category`（分類）、`PostalAddress`（地址）、`ServiceTimeInfo`（開放時間）、`FeeInfo`（費用）、`CoordinateType`（座標類型）、`SourceURL`（來源連結）、`DataIssues`（缺漏或待確認事項）、`OSMLevel`（來源樓層）、`NearbyStationIDs`（來源提供的附近站碼）、`PossibleDuplicateIDs`（疑似重複 ID）、`ImportSource`（匯入來源檔）。缺資料保留空值，不自行補造；原有地址子欄位完整保留。
+景點固定保留 ID、名稱、經緯度、分類、開放時間及費用。費用空白表示未知。地圖依景點 ID 產生 OSM 來源連結。
 
 所有景點採相同圓點與資訊視窗，來源及缺漏仍可點開查看。`osm_bbox_center` 是來源提供的外框中心；`osm_area_unverified` 是原有 OSM 區域物件的點位，無法確認實際入口。兩者均可顯示，但不直接用作推薦步行終點；統一格式不會改寫座標或放寬推薦條件。
 
-以後下載新資料，執行 `python merge_recommendation_data.py` 再重新啟動地圖。程式依 ID 去重，保留原有非空欄位，補上缺少的資訊；同名不同 ID 不直接刪除，避免誤刪分店或不同地點。有新變更時會先備份至 `imports/integration_backups/`；本次已確認整合成功的舊備份已清除，正式資料保持完整。
+以後下載新資料，請先執行 `python merge_recommendation_data.py`，依 [walking 說明](../walking/README.md) 重建索引，再重新啟動地圖。程式依 ID 去重，保留原有非空欄位，補上缺少的資訊；同名不同 ID 不直接刪除，避免誤刪分店或不同地點。有新變更時會先備份至 `imports/integration_backups/`；本次已確認整合成功的舊備份已清除，正式資料保持完整。
+
+## 十類地點的判讀
+
+- 由 [build_places.py](../build_places.py) 產生範圍和步行關聯。GeoJSON 的 `geometry` 是來源範圍、路段或點，`properties.marker` 為地圖標記。座標依序是經度、緯度。範圍保留全貌，步行門檻檢查到達該地點所用的目的座標。
+- 商圈依 [OpenStreetMap](https://www.openstreetmap.org/copyright) 和[臺北市商業處商圈介紹](https://data.gov.tw/dataset/134942) 整理。有 `streets` 的圖形以道路中心線或交會位置估算，虛線表示概略範圍。
+  - [南西商圈](https://www.tcooc.gov.taipei/cp.aspx?n=D6636C188A8ADC8E&s=7FC17913F132F1F0) 取民生西路、中山北路、長安西路和承德路圍成的街區。
+  - [吳興](https://www.tcooc.gov.taipei/cp.aspx?n=D6636C188A8ADC8E&s=9FAE0726B5740083)、[華陰街](https://www.tcooc.gov.taipei/cp.aspx?n=D6636C188A8ADC8E&s=5C92A65B34ECDB21) 和[沅陵街](https://www.tcooc.gov.taipei/cp.aspx?n=d6636c188a8adc8e&s=92361765CFA505C3) 沿路段兩側各延伸 20 公尺。這是專案估算店家歸屬時採用的寬度，記在 `buffer_m`。吳興街從 165 號至 269 號一帶，末端以 269 巷口估算，另含吳興街 220 巷及莊敬路 325 巷，保留兩塊分離的範圍。
+- 地下街依出入口的名稱或區碼和位置配對。樓梯及電梯可能使用同一編號。OSM 標記為緊急、禁止或私人通行的入口不列入，未逐一實地確認開放狀態。
+- 加油站使用[台灣中油開放資料](https://data.gov.tw/dataset/6065)和 OSM，另依[台亞加油站查詢](https://www.formosaoil.com.tw/j2tk/cus/sta/Cc1s02.do?dc_btn_0=Func_Search)核對新店中興路、土城城林橋及承德三站。空白時段表示未知，部分站只提供品牌名稱。
+- `restaurant_venues.csv` 用 `restaurant_id` 對應餐飲主檔，`venue_id` 對應場域。只有 `districts` 關聯的商圈街邊店仍可顯示在「圈外餐飲」。另有 `malls`、`streets`、`underground` 或 `night_markets` 關聯的 542 筆從圖層分開。地下街需另有地下樓層或店名佐證。只有路段、文字或點位的場域不據此判定店家歸屬。
+- 地圖啟動時依餐飲 ID 和名稱比對 `food_court_review.csv`。核對表標為「商場內」的 7 筆與「夜市內」的 2 筆也會排除，其中遼寧街夜市已包含在上述 542 筆內，合計 550 筆。另有 24 筆保留，1 筆待確認仍顯示並在彈窗提示。主檔不變，重建範圍時會保留這份核對表。資料未涵蓋所有場域，未配對的店家仍可能位於場域內。
+- 夜市原有 17 個點，鶯歌龍鳳夜市未通過出口步行篩選。廣州街夜市和廣州街觀光夜市在主檔有兩個不同 ID，後者只有點位。地圖計數依地點 ID 計算。
+
 
 ## 商場清單
 
@@ -113,3 +134,11 @@
 | 誠品生活西門店 | 25.0436745 | 121.5053646 | 1 | [way/232326524](https://www.openstreetmap.org/way/232326524) |
 | 迪斯尼購物中心 | 24.9831356 | 121.4585525 | 1 | [way/309028003](https://www.openstreetmap.org/way/309028003) |
 | 遠東百貨 板橋中山店 | 25.0108468 | 121.464528 | 1 | [way/127588719](https://www.openstreetmap.org/way/127588719) |
+
+## toilet_access.csv
+
+2026-12-16 廁所標記快照。以 file 和 id 連回地圖，on_map=1 表示符合目前出口步行索引，0 表示只留在資料表。以 category 篩選便利商店，status 為地圖及搜尋使用的有／無標記。original_status 保留原始查核結果，source 為原始來源。matched_store 記錄外部清單配對結果。
+
+- 依專案 OpenStreetMap 快照的 toilets 和 toilets:access 判讀。原始查核只有明示 no 且無相反資料才標無。
+- [7-ELEVEN](https://emap.pcsc.com.tw/) 以廁所服務、相距 100 公尺內且店名、電話、地址或店號至少一項相符並唯一配對。[找門市](https://www.findstoretw.com/brand_style/便利商店廁所/1-0-0-1-1) 的全家資料以店名和地址比對。100 公尺只用於辨識分店。
+- 依專案規則，大型商場及加油站一律標有。便利商店僅原標示有的 304 間標有，其餘標無。此分類未經逐店實地查證。店家營業時間不代表廁所開放時間。

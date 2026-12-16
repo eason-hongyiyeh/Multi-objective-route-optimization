@@ -128,9 +128,8 @@ class ItineraryPlanner:
                 seen.add(record_id)
                 osm_key = '/'.join(str(record_id).split('_')[-2:])
                 coordinate_type = p.get('CoordinateType') or ('osm_bbox_center' if '_OSM_way_' in record_id or '_OSM_relation_' in record_id else 'point')
-                level = p.get('OSMLevel')
-                if kind == 'attraction' and (coordinate_type in ('osm_bbox_center', 'osm_area_unverified')
-                        or (level is not None and str(level) not in ('0', '0.0'))):
+                level = p.get('OSMLevel') if kind == 'restaurant' else None
+                if kind == 'attraction' and coordinate_type in ('osm_bbox_center', 'osm_area_unverified'):
                     continue
                 if kind == 'restaurant' and floor_count(level) is None:
                     continue

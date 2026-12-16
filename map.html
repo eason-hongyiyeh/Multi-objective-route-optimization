@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>捷運與周邊地點地圖</title>
+  <title>捷運智慧旅遊推薦系統</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; color: #173b45; background: #f4f7f6; }
@@ -37,8 +37,11 @@
     .category-count { color: #5f777c; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .category-row td { width: auto; height: auto; padding: 4px 8px; background: #eaf1ed; text-align: left; }
     .category-option { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
-    .all-row { background: #e7efeb; }
-    .all-row th { padding-left: 8px; }
+    .layer-heading { color: #20584e; background: #e7efeb; }
+    .layer-heading th { padding: 6px 8px; }
+    .layer-heading label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .layer-heading small { display: block; margin: 3px 0 0 26px; font-weight: 500; color: #476962; }
+    .layer-heading td label { flex-direction: column; gap: 3px; font-size: 12px; }
     input[type=checkbox] { accent-color: #236a58; width: 18px; height: 18px; cursor: pointer; margin: 0; vertical-align: middle; }
     input:disabled { cursor: default; opacity: .3; }
     input:focus-visible { outline: 3px solid #77b6aa; outline-offset: 4px; }
@@ -90,20 +93,42 @@
       h1 { margin-bottom: 12px; font-size: 20px; }
       th, td { height: 42px; }
     }
+    #iai-option[hidden] { display:none; }
+    #request { width:100%; resize:vertical; padding:11px; font:inherit; font-size:14px; line-height:1.6; border:1px solid #99b8ae; border-radius:8px; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+    .chips button, .place-action { font:inherit; font-size:13px; border:1px solid #b7cfc6; border-radius:6px; background:white; color:#195c4b; cursor:pointer; padding:7px 9px; }
+    .chips button[aria-pressed=true], .place-action:hover { background:#236a58; color:white; }
+    #advanced { padding:10px; background:#e8f0ec; border-radius:7px; font-size:14px; margin-bottom:12px; }
+    #advanced summary { font-weight:600; }
+    #conditions { font-size:13px; line-height:1.65; margin:10px 0; }
+    .search-dot { display:grid; place-items:center; border-radius:50%; border:2px solid white; color:white; font:bold 14px sans-serif; box-shadow:0 1px 5px #153b4566; background:#1269ad; }
+    .search-dot.start { background:#15704c; }
+    .search-dot.rank { background:#713cb2; }
+    .search-dot.pending { background:#626d75; }
+    .search-dot.selected { background:#bf4a00; }
+    #itinerary-results > div > .place-action { display:block; width:100%; text-align:left; margin:4px 0; }
   </style>
 </head>
 <body>
   <aside id="sidebar" aria-label="地圖顯示選項">
-    <h1>捷運與周邊地點地圖</h1>
+    <h1>捷運智慧旅遊推薦系統</h1>
     <section class="route-panel" aria-labelledby="itinerary-heading">
-      <h2 id="itinerary-heading">遊玩行程推薦</h2>
-      <p class="route-note">選擇想去的捷運站，安排附近 1 個景點＋1 間餐廳。<br>目前使用本機條件推薦，尚未連接學校 LLM。</p>
+      <h2 id="itinerary-heading"><label for="request">今天想去哪裡？</label></h2>
       <form id="itinerary-form">
+        <textarea id="request" rows="3" maxlength="300" placeholder="我下午兩點會到台北車站，有一個小時可以去哪裡玩？"></textarea>
+        <p class="route-note" id="parse-hint">本機規則解析，送出後請核對條件。高科 iAI 未啟用。</p>
+        <label class="holiday-option" id="iai-option" hidden><input id="iai" type="checkbox" autocomplete="off">使用高科 iAI 解析文字（傳送上方文字並消耗學校額度）</label>
+        <div class="chips" id="quick"></div>
+        <details id="others"><summary>其他分類</summary><div class="chips" id="categories"></div></details>
+        <div id="conditions" role="status"></div>
+        <details id="advanced"><summary>進階搜尋設定</summary>
+        <label class="field-label" for="kind">地點分類或行程</label>
+        <select id="kind"><option>不限</option><option>景點</option><option>住宿</option><option>大型商場</option><option>商圈</option><option>老街</option><option>地下街</option><option>夜市</option><option>便利商店</option><option>加油站</option><option>圈外餐飲</option><option>找廁所</option><option>寄放行李</option><option>景點＋餐廳</option></select>
         <label class="field-label" for="itinerary-origin">出發捷運站</label>
         <input id="itinerary-origin" type="text" list="itinerary-stations" required maxlength="100" placeholder="例如 板橋 · BL07" autocomplete="off">
         <datalist id="itinerary-stations"></datalist>
-        <label class="field-label" for="itinerary-destination">目的地捷運站（想在哪裡玩？）</label>
-        <input id="itinerary-destination" type="text" list="itinerary-stations" required maxlength="100" placeholder="例如 中山 · R11" autocomplete="off" aria-describedby="itinerary-area">
+        <label class="field-label" for="itinerary-destination">目的地捷運站（留空查出發站周邊）</label>
+        <input id="itinerary-destination" type="text" list="itinerary-stations" maxlength="100" placeholder="例如 中山 · R11" autocomplete="off" aria-describedby="itinerary-area">
         <p id="itinerary-area" class="route-note" role="status">正在讀取目的地資料…</p>
         <label class="field-label" for="itinerary-departure">出發日期與時間（臺灣時間）</label>
         <input id="itinerary-departure" type="datetime-local" required>
@@ -111,33 +136,52 @@
         <span class="field-label">票卡與轉乘優惠</span>
         <p class="route-note">一般電子票證（含符合條件的轉乘優惠）</p>
         <p id="itinerary-fare-hint" class="route-note">電子票證指同一張悠遊卡／一卡通／icash 一般卡；北捷與三鶯線須於 1 小時內直接轉乘。機捷不適用此 8 元優惠。</p>
+        <div id="single">
+          <div id="soft-filter">
+            <label class="field-label" for="preferred">優先推薦（仍保留其他類別）</label>
+            <select id="preferred"><option value="">無偏好，依總時間排序</option></select>
+            <div id="weight-setting" hidden>
+              <label class="field-label" for="weight">偏好權重 <output id="weight-label"></output></label>
+              <input id="weight" type="range" min="0" max="100" step="5" value="50" style="width:100%">
+            </div>
+          </div>
+          <label class="field-label" for="keyword">地點關鍵字</label><input id="keyword" type="text" maxlength="40">
+          <div class="itinerary-grid">
+            <div><label class="field-label" for="cost">捷運預算（元，可空）</label><input id="cost" type="number" min="0" max="999999"></div>
+            <div><label class="field-label" for="walk">步行上限（公尺）</label><input id="walk" type="number" min="1" max="1200" value="1200" required></div>
+          </div>
+          <label class="field-label" for="stay">建議停留（分鐘）</label><input id="stay" type="number" min="1" max="720" value="30" required>
+        </div>
+        <label class="field-label" for="back">是否須返回出發站？</label><select id="back"><option>待確認</option><option>不用返回</option><option>需要返回</option></select>
+        <div id="combo" hidden>
         <label class="field-label" for="itinerary-preference">想逛什麼？</label>
         <select id="itinerary-preference"><option value="any">不限</option><option value="museum">博物館／藝廊</option><option value="park">公園／庭園</option><option value="temple">寺廟</option></select>
         <label class="field-label" for="itinerary-food">餐廳或商場關鍵字（可留空）</label>
         <input id="itinerary-food" type="text" maxlength="40" placeholder="例如 牛肉麵、拉麵、店名">
+        </div>
         <label class="field-label" for="itinerary-budget">可用總時間（分鐘，包含交通與停留）</label>
         <input id="itinerary-budget" type="number" min="30" max="720" value="240" required>
-        <details><summary>停留與出站時間</summary>
+        <details id="combo-time" hidden><summary>行程停留與樓層時間</summary>
           <label class="holiday-option"><input id="itinerary-stairs" type="checkbox">餐廳走樓梯（每層 2 分鐘，未勾選每層 10 秒）</label>
           <div class="itinerary-grid">
             <div><label class="field-label" for="itinerary-visit">逛景點（分鐘）</label><input id="itinerary-visit" type="number" min="10" max="180" value="60" required></div>
             <div><label class="field-label" for="itinerary-meal">用餐（分鐘）</label><input id="itinerary-meal" type="number" min="10" max="180" value="60" required></div>
           </div>
+        </details>
           <label class="field-label" for="itinerary-exit">出站預留（分鐘，估計值）</label><input id="itinerary-exit" type="number" min="0" max="30" value="5" required>
         </details>
-        <div class="route-actions"><button id="itinerary-submit" type="submit" disabled>推薦遊玩行程</button><button id="itinerary-clear" type="button">清除</button></div>
+        <div class="route-actions"><button id="itinerary-submit" type="submit" disabled>開始推薦</button><button id="itinerary-clear" type="button">清除</button></div>
       </form>
       <div id="itinerary-feedback" role="status" aria-live="polite">正在讀取推薦資料…</div>
       <div id="itinerary-results" hidden></div>
     </section>
-    <table aria-label="各路線的站點與路線顯示開關">
-      <thead><tr><th scope="col">圖層／路線</th><th scope="col">站點</th><th scope="col">路線</th></tr></thead>
+    <table aria-label="周邊地點與捷運圖層顯示開關">
       <tbody id="visibility-controls"></tbody>
     </table>
     <p id="walking-hint" class="walking-hint" role="status"></p>
-    <section id="candidate-panel" hidden aria-label="景點與餐廳資料">
+    <section id="candidate-panel" hidden aria-label="景點與圈外餐飲資料">
       <p id="candidate-hint" class="walking-hint"></p>
-      <button id="candidate-focus" type="button">查看景點與餐廳範圍</button>
+      <button id="candidate-focus" type="button">查看景點與圈外餐飲範圍</button>
     </section>
   </aside>
   <div id="sidebar-resizer" role="separator" tabindex="0" aria-label="調整列表大小"
@@ -152,6 +196,7 @@
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="/route_query.js"></script>
+  <script src="/search.js"></script>
   <script src="/itinerary_query.js"></script>
   <script>
     const $ = id => document.getElementById(id);
@@ -173,9 +218,86 @@
     const attractionNames = { attractions: '景點' };
     const attractionColors = { attractions: '#0F766E' };
     const businesses = new WeakMap();
-    const businessNames = { hotels: '飯店／旅宿', restaurants: '餐廳', convenience_stores: '便利商店' };
+    const businessNames = { hotels: '住宿', restaurants: '圈外餐飲', convenience_stores: '便利商店' };
     const businessColors = { hotels: '#4F46E5', restaurants: '#EA580C', convenience_stores: '#46576A' };
     const placeGroups = { 'attractionlist_with_fee_and_hours.json': 'attractions', 'restaurantlist.json': 'restaurants' };
+    const areaFiles = { 'mall_areas.geojson': 'malls', 'shopping_districts.geojson': 'districts',
+      'old_streets.geojson': 'streets', 'underground_malls.geojson': 'underground', 'fuel_stations.geojson': 'fuel' };
+    const placeOrder = ['attractions', 'hotels', 'malls', 'districts', 'streets', 'underground',
+      'night_markets', 'convenience_stores', 'fuel', 'restaurants'];
+    const areaInfo = {};
+
+    function accessNote(box, route) {
+      if (!route) return;
+      const target = route.entrance ? '至 ' + route.entrance + ' 出入口' :
+        route.target_type === 'street_node' ? '至街區內路段' :
+        route.target_type === 'entrance' ? '至入口' : '至地點座標';
+      box.append(node('div', `從 ${route.origin} 步行${target}約 ${route.meters.toLocaleString()} 公尺`, 'popup-row'));
+    }
+
+    function appendToilet(box, p) {
+      if (!p.Toilet) return;
+      const {status, source} = p.Toilet;
+      box.append(node('div', '廁所：' + status + (source ? ' · ' + source : ''), 'popup-row'));
+    }
+
+    function venueLayer(feature, info, id, map, markers) {
+      const p = feature.properties, color = info.color;
+      const [lon, lat] = p.marker;
+      const marker = L.circleMarker([lat, lon], { pane: 'venues', radius: id === 'fuel' ? 6 : 8,
+        weight: 2, color: '#fff', fillColor: color, fillOpacity: 1, className: id + '-point' });
+      marker.bindTooltip(node('span', p.name), { direction: 'right', offset: [9, 0], className: 'station-label' });
+      markers.push(marker);
+      const group = L.featureGroup([marker]);
+      const isLine = feature.geometry.type.endsWith('LineString');
+      const hasShape = feature.geometry.type !== 'Point';
+      const outline = hasShape ? L.geoJSON(feature, { style: {
+        color, weight: isLine ? 5 : 2, fillOpacity: .13, dashArray: p.streets ? '6 4' : null
+      } }).addTo(group) : null;
+      const details = () => {
+        const box = node('div');
+        box.append(node('div', p.name, 'popup-title'), node('div', info.name, 'popup-source'));
+        appendToilet(box, p);
+        accessNote(box, p.MapAccess);
+        if (id === 'fuel') {
+          if (p.address) box.append(node('div', p.address, 'popup-row'));
+          if (p.hours_source) box.append(node('div', '時段來源：' + p.hours_source, 'popup-source'));
+          box.append(node('div', '營業時間：' + (p.opening_hours || '未提供'), 'popup-row'));
+        } else {
+          const scope = !hasShape ? '範圍依商業處文字說明，尚未劃定邊界' : isLine ? '沿街路段，未劃定兩側範圍' :
+            p.buffer_m ? `依商業處列出的路段，本圖從道路中心線向兩側各延伸 ${p.buffer_m} 公尺。虛線為估算範圍。` :
+            p.streets ? '依臺北市商業處描述與道路估算，虛線為概略範圍' : 'OpenStreetMap 範圍';
+          box.append(node('div', scope, 'popup-row'));
+          if (p.scope || p.streets) box.append(node('div', p.scope || p.streets.join('、'), 'popup-row'));
+          if (p.entrances) box.append(node('div', `已收錄 ${p.entrances.length} 處出入口，放大可查看編號。`, 'popup-row'));
+          if (outline) {
+            const focus = node('button', p.entrances ? '查看範圍與出入口' : '查看範圍', 'walk-button');
+            focus.type = 'button';
+            focus.addEventListener('click', () => {
+              map.closePopup();
+              map.fitBounds(group.getBounds(), {padding: [32, 32], maxZoom: 18});
+            });
+            box.append(focus);
+          }
+        }
+        box.append(node('div', `緯度 ${lat.toFixed(6)}　經度 ${lon.toFixed(6)}`, 'popup-row'),
+          node('div', (feature.id.startsWith('cpc/') ? '台灣中油 ' : feature.id.startsWith('taipei/') ?
+            '臺北市商業處 × OSM ' : 'OSM ') + feature.id, 'popup-source'));
+        return box;
+      };
+      marker.bindPopup(details);
+      if (outline) outline.bindPopup(details);
+      for (const door of p.entrances || []) {
+        const [x,y] = door.coordinates;
+        const label = p.name + ' · ' + door.ref + ' 出入口';
+        const box = node('div');
+        box.append(node('div', label, 'popup-title'), node('div', `緯度 ${y}　經度 ${x}`, 'popup-row'),
+          node('div', 'OSM ' + door.id, 'popup-source'));
+        L.circleMarker([y,x], { pane: 'venueDoors', radius: 5, color, weight: 2, fillColor: 'white',
+          fillOpacity: 1, className: 'underground-door' }).bindTooltip(node('span', label)).bindPopup(box).addTo(group);
+      }
+      return group;
+    }
     const candidateCategories = { 'amenity=restaurant': '餐廳', 'amenity=fast_food': '速食',
       'amenity=food_court': '美食街', 'amenity=place_of_worship': '寺廟／宗教場所',
       'tourism=attraction': '其他景點', 'tourism=museum': '博物館', 'tourism=gallery': '藝廊',
@@ -184,7 +306,7 @@
       'historic=monument': '紀念碑', 'historic=memorial': '紀念物', 'historic=ruins': '遺跡',
       'historic=archaeological_site': '考古遺址', 'historic=castle': '城堡', 'historic=building': '歷史建物' };
     function placeCategory(kind, properties) {
-      if (kind === 'hotels') return properties.HotelSubtype || properties.HotelType || '待分類';
+      if (kind === 'hotels') return properties.HotelType || '待分類';
       if (kind === 'restaurants') return properties.RestaurantType || '待分類';
       return candidateCategories[properties.Category] || '待分類';
     }
@@ -383,7 +505,13 @@
       box.append(node('div', featureName(feature, info), 'popup-title'), node('div', info.id, 'popup-source'));
       if (sourceId(feature)) box.append(node('div', `來源物件：${sourceId(feature)}`, 'popup-row'));
       if (station.name) box.append(node('div', `車站：${station.name}`, 'popup-row'));
+      if (!p.RestaurantID && !isConvenienceStore) accessNote(box, p.MapAccess);
+      if (nightMarkets.has(feature) && !p.MapBoundary) {
+        box.append(node('div', '目前只有夜市位置，邊界待確認。', 'popup-row'));
+      }
       if (p.RestaurantID) {
+        if (p.VenueNote) box.append(node('div', p.VenueNote, 'popup-row'));
+        if (p.VenueTypes?.includes('districts')) box.append(node('div', '依位置落在商圈範圍內', 'popup-row'));
         if (p.MallName) box.append(node('div', `商場（依位置推定）：${p.MallName}`, 'popup-row'));
         if (p.RestaurantType) box.append(node('div', `餐飲分類：${p.RestaurantType}`, 'popup-row'));
         if (p.OSMLevel != null) {
@@ -413,6 +541,7 @@
         }
       } else if (isConvenienceStore) {
         box.classList.add('business-popup');
+        appendToilet(box, p);
         appendWalks(box, storeWalks[sourceId(feature)] || []);
         box.append(node('div', `地址：${p.address || '未提供'}`, 'popup-row'));
         if (p.brand) box.append(node('div', `品牌：${p.brand}`, 'popup-row'));
@@ -437,9 +566,6 @@
           .filter(value => typeof value === 'string' && value.trim()).join('');
         const category = kind === 'hotels' ? p.HotelType || businessNames[kind] : businessNames[kind];
         box.append(node('div', `分類：${category}`, 'popup-row'));
-        if (kind === 'hotels' && p.HotelSubtype) {
-          box.append(node('div', `住宿形式（依名稱）：${p.HotelSubtype}`, 'popup-row'));
-        }
         box.append(node('div', `地址：${addressText || '未提供'}`, 'popup-row'),
           node('div', `營業時間：${p.ServiceTimeInfo || '未提供'}`, 'popup-row'));
         if (kind === 'restaurants' && p.Cuisine) {
@@ -453,24 +579,10 @@
         }
       } else if (attractions.has(feature)) {
         box.classList.add('attraction-popup');
-        const address = p.PostalAddress || {};
-        const addressText = [address.City, address.Town, address.StreetAddress]
-          .filter(value => typeof value === 'string' && value.trim()).join('');
-        const admission = p.IsAccessibleForFree === 1 ? '免費入場'
-          : p.IsAccessibleForFree === 0 ? '需入場相關費用' : '未提供';
-        const coordinateText = { osm_bbox_center: '物件外框中心，並非已確認入口',
-          osm_area_unverified: '區域物件位置，尚未確認實際入口',
-          osm_node: 'OSM 節點位置，仍需核對實際入口',
-          dataset_point: '來源資料提供的點位，仍需核對實際入口' };
         box.append(node('div', `分類：${placeCategory('attractions', p)}`, 'popup-row'),
-          node('div', `地址：${addressText || '未提供'}`, 'popup-row'),
           node('div', `開放時間：${p.ServiceTimeInfo || '未提供'}`, 'popup-row'),
-          node('div', `入場：${admission}`, 'popup-row'),
           node('div', `費用說明：${p.FeeInfo || '未提供'}`, 'popup-row'),
-          node('div', `座標：${coordinateText[p.CoordinateType] || '來源點位，入口待核對'}`, 'popup-row'),
           node('div', '步行可達性與開放時段由行程查詢檢查；圖示不代表已確認入口或營業狀態。', 'popup-row'));
-        if (p.OSMLevel !== null && p.OSMLevel !== undefined) box.append(node('div', `來源樓層：${p.OSMLevel}`, 'popup-row'));
-        for (const issue of p.DataIssues || []) box.append(node('div', `待核對：${candidateIssues[issue] || issue}`, 'popup-row'));
         if (/^https?:\/\//i.test(p.SourceURL || '')) {
           const link = node('a', '查看來源資料');
           link.href = p.SourceURL; link.target = '_blank'; link.rel = 'noopener noreferrer';
@@ -563,7 +675,7 @@
       }
       const details = node('details'), props = node('div', undefined, 'properties');
       details.append(node('summary', '查看全部來源欄位'));
-      for (const [key, value] of Object.entries(p)) props.append(node('div', `${key}：${displayValue(value)}`, 'popup-row'));
+      for (const [key, value] of Object.entries(p)) if (key !== 'MapBoundary' && key !== 'MapAccess') props.append(node('div', `${key}：${displayValue(value)}`, 'popup-row'));
       details.append(props); box.append(details);
       return box;
     }
@@ -650,6 +762,9 @@
       map.createPane('points').style.zIndex = 450;
       map.createPane('stations').style.zIndex = 470;
       map.createPane('markets').style.zIndex = 480;
+      map.createPane('venues').style.zIndex = 488;
+      const doorPane = map.createPane('venueDoors');
+      doorPane.style.zIndex = 495;
       map.createPane('attractions').style.zIndex = 485;
       map.createPane('businesses').style.zIndex = 440;
       map.createPane('exits').style.zIndex = 490;
@@ -713,7 +828,7 @@
         }
       }
       const entries = [], stationMarkers = [], allBounds = L.latLngBounds(), candidateBounds = L.latLngBounds();
-      const controls = new Map(), masterControls = {};
+      const controls = new Map(), masterControls = [];
       const placeCategories = new Map(['attractions', 'hotels', 'restaurants'].map(id => [id, new Map()]));
       const heldPlaceIds = new Set();
       const labelsToggle = $('labels-toggle'), labelsStorageKey = 'mrt-map-point-labels';
@@ -721,6 +836,7 @@
       try { showPointLabels = localStorage.getItem(labelsStorageKey) !== 'false'; }
       catch (_) { /* 無法讀取設定時，沿用放大後顯示名稱。 */ }
       function syncLabels() {
+        doorPane.style.display = map.getZoom() >= 15 ? '' : 'none';
         const permanent = showPointLabels && map.getZoom() >= 14;
         for (const marker of stationMarkers) {
           const tooltip = marker.getTooltip();
@@ -749,9 +865,20 @@
       for (const { info, data } of loaded) {
         if (!data) continue;
         const filename = info.id.split('/').pop().toLowerCase();
+        const areaId = areaFiles[filename];
+        if (areaId) {
+          areaInfo[areaId] = info;
+          for (const feature of data.features) {
+            const layer = venueLayer(feature, info, areaId, map, stationMarkers);
+            entries.push({ layer, ids: [areaId], kind: 'points' });
+            allBounds.extend(layer.getBounds());
+          }
+          continue;
+        }
         const placeKind = placeGroups[filename] || (filename === 'hotellist.json' ? 'hotels' : null);
         const group = L.geoJSON(data, {
           filter: feature => {
+            if (placeKind === 'restaurants' && feature.properties?.VenueTypes?.some(type => type !== 'districts')) return false;
             if (!placeKind || !isHeldCategory(placeCategory(placeKind, feature.properties || {}))) return true;
             const id = sourceId(feature);
             if (id) heldPlaceIds.add(id);
@@ -808,6 +935,11 @@
             }
             const ids = displayLineIds(feature), kind = ['Point', 'MultiPoint'].includes(feature.geometry.type) ? 'points' : 'routes';
             const entry = { layer, ids, kind };
+            if (nightMarkets.has(feature) && feature.properties.MapBoundary) {
+              const boundary = L.geoJSON(feature.properties.MapBoundary, { style: { color: info.color, weight: 2,
+                fillOpacity: .13 }, interactive: false });
+              entry.layer = L.featureGroup([boundary, layer]);
+            }
             const categories = kind === 'points' && placeCategories.get(ids[0]);
             if (categories) {
               const name = placeCategory(ids[0], feature.properties || {});
@@ -862,13 +994,11 @@
           walkingBox.checked = count > 0 && count === walkingEntries.size;
           walkingBox.indeterminate = count > 0 && count < walkingEntries.size;
         }
-        for (const kind of ['points', 'routes']) {
-          const boxes = [...controls.values()].map(row => row[kind]).filter(box => !box.disabled);
-          const checked = boxes.filter(box => box.checked).length;
-          const partial = boxes.some(box => box.indeterminate);
-          masterControls[kind].checked = boxes.length > 0 && checked === boxes.length && !partial;
-          masterControls[kind].indeterminate = partial || (checked > 0 && checked < boxes.length);
-          masterControls[kind].disabled = !boxes.length;
+        for (const { master, members } of masterControls) {
+          const count = members.filter(box => box.checked).length;
+          master.disabled = members.length === 0;
+          master.indeterminate = members.some(box => box.indeterminate) || (count > 0 && count < members.length);
+          master.checked = !master.disabled && !master.indeterminate && count === members.length;
         }
         syncLabels();
       }
@@ -908,19 +1038,17 @@
         row.append(cell);
         $('visibility-controls').append(row);
       }
-      function addRow(id, name, master = false) {
+      function addRow(id, name) {
         const categories = placeCategories.get(id);
         const row = node('tr'), heading = node('th');
         const title = categories?.size ? node('button', undefined, 'line-name category-toggle') : node('span', undefined, 'line-name');
         heading.scope = 'row';
-        if (master) row.className = 'all-row';
-        else {
-          const swatch = node('span', undefined, 'swatch');
-          swatch.style.background = id === 'walking_routes' ? walkingColor
-            : routeColors[id] || marketColors[id] || attractionColors[id] || businessColors[id] || exitColors[id] || unknownColor; title.append(swatch);
-        }
+        const swatch = node('span', undefined, 'swatch');
+        swatch.style.background = id === 'walking_routes' ? walkingColor
+          : areaInfo[id]?.color || routeColors[id] || marketColors[id] || attractionColors[id] || businessColors[id] || exitColors[id] || unknownColor;
+        title.append(swatch);
         title.append(node('span', name));
-        if (id === 'convenience_stores') {
+        if (placeOrder.includes(id) && !categories?.size) {
           const count = entries.filter(entry => entry.ids.includes(id)).length;
           title.append(node('span', count.toLocaleString(), 'category-count'));
         }
@@ -928,31 +1056,63 @@
         const boxes = {};
         for (const [kind, label] of [['points', '站點'], ['routes', '路線']]) {
           const cell = node('td'), box = node('input'); box.type = 'checkbox';
+          if (placeOrder.includes(id) && kind === 'routes') { row.append(cell); continue; }
           box.dataset.line = id; box.dataset.kind = kind;
-          box.setAttribute('aria-label', `${name}：顯示${label}`);
-          box.disabled = !master && !entries.some(entry => entry.kind === kind && entry.ids.includes(id));
+          box.setAttribute('aria-label', placeOrder.includes(id) ? `顯示${name}` : `${name}：顯示${label}`);
+          box.disabled = !entries.some(entry => entry.kind === kind && entry.ids.includes(id));
           box.checked = !box.disabled; boxes[kind] = box; cell.append(box); row.append(cell);
           box.addEventListener('change', () => {
-            if (master) for (const layerId of controls.keys()) setLayerChecked(layerId, kind, box.checked);
-            else setLayerChecked(id, kind, box.checked);
+            setLayerChecked(id, kind, box.checked);
             syncVisibility();
           });
         }
         $('visibility-controls').append(row);
         if (categories?.size) addCategoryRow(id, title, categories);
-        if (master) Object.assign(masterControls, boxes);
-        else controls.set(id, boxes);
+        controls.set(id, boxes);
       }
-      addRow('all', '全部', true);
+      function groupToggle(group, title, members, kind = 'all') {
+        const label = node('label'), master = node('input');
+        master.type = 'checkbox';
+        master.dataset.line = group;
+        master.dataset.kind = kind;
+        master.setAttribute('aria-label', kind === 'all' ? title : `全選捷運與步行路線的${title}`);
+        masterControls.push({ master, members });
+        master.addEventListener('change', () => {
+          for (const box of members) setLayerChecked(box.dataset.line, box.dataset.kind, master.checked);
+          syncVisibility();
+        });
+        label.append(master, node('span', title));
+        return label;
+      }
+      function addSection(group, title, ids, note) {
+        const row = node('tr', undefined, 'layer-heading'), heading = node('th');
+        $('visibility-controls').append(row);
+        for (const id of ids) {
+          addRow(id, areaInfo[id]?.name || marketNames[id] || attractionNames[id] || businessNames[id]
+            || routeNames[id] || exitNames[id] || (id === 'walking_routes' ? '夜市步行路徑' : '未分類'));
+        }
+        const members = ids.flatMap(id => Object.values(controls.get(id))).filter(box => !box.disabled);
+        heading.append(groupToggle(group, title, members));
+        row.append(heading);
+        if (note) {
+          heading.colSpan = 3;
+          heading.append(node('small', note));
+        } else {
+          for (const [kind, label] of [['points', '站點'], ['routes', '路線']]) {
+            const cell = node('td');
+            cell.append(groupToggle(group, label, members.filter(box => box.dataset.kind === kind), kind));
+            row.append(cell);
+          }
+        }
+      }
       const present = new Set(entries.flatMap(entry => entry.ids));
-      for (const id of ['BR', 'R', 'R22A', 'G', 'G03A', 'O', 'BL', 'Y', 'LB', 'A', 'mrt_exits', 'airport_exits', 'night_markets', 'attractions', 'hotels', 'restaurants', 'convenience_stores', 'other']) {
-        if (present.has(id)) addRow(id, routeNames[id] || marketNames[id] || attractionNames[id] || businessNames[id] || exitNames[id] || '未分類');
-      }
-      addRow('walking_routes', '夜市步行路徑');
+      const transitOrder = ['BR', 'R', 'R22A', 'G', 'G03A', 'O', 'BL', 'Y', 'LB', 'A', 'mrt_exits', 'airport_exits', 'other'];
+      addSection('all-places', '周邊地點全選', placeOrder.filter(id => areaInfo[id] || present.has(id)), '出口步行 ≤ 1,200 公尺');
+      addSection('all-transit', '捷運與步行路線全選', [...transitOrder.filter(id => present.has(id)), 'walking_routes']);
       const placeLayers = loaded.filter(({ info, data }) => placeGroups[info.id.toLowerCase()] && data);
       if (placeLayers.length) {
         $('candidate-panel').hidden = false;
-        $('candidate-hint').textContent = '餐廳步行表列出 1,200 公尺內的路網估算，未核實店門位置。';
+        $('candidate-hint').textContent = '圈外餐飲排除已辨識的商場、老街、地下街及夜市內餐飲，保留商圈街邊店。步行距離含接路估計。';
         $('candidate-focus').disabled = !candidateBounds.isValid();
         $('candidate-focus').addEventListener('click', () => {
           for (const { info } of placeLayers) setLayerChecked(placeGroups[info.id.toLowerCase()], 'points', true);

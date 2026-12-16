@@ -1,0 +1,2908 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "cpc/D2140",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.539722222222,
+          25.0463888888889
+        ]
+      },
+      "properties": {
+        "name": "中油 中崙站",
+        "marker": [
+          121.5397222,
+          25.0463889
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市八德路二段214號(#92#95#98汽油僅提供自助加油)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2141",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4725,
+          25.046944444444446
+        ]
+      },
+      "properties": {
+        "name": "中油 三重重新路站",
+        "marker": [
+          121.4725,
+          25.0469444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市重新路五段495號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2142",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.50222222222222,
+          25.11916666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 北投站",
+        "marker": [
+          121.5022222,
+          25.1191667
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市承德路七段384號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2144",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.555833333333,
+          25.0277777777778
+        ]
+      },
+      "properties": {
+        "name": "中油 基隆路站",
+        "marker": [
+          121.5558333,
+          25.0277778
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市基隆路二段162號(00:00~06:00僅提供自助加油)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2145",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.55055196314336,
+          25.06278956262524
+        ]
+      },
+      "properties": {
+        "name": "中油 松山機場站",
+        "marker": [
+          121.550552,
+          25.0627896
+        ],
+        "opening_hours": "00:00-23:59",
+        "address": "台北市敦化北路342號之1"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2149",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.514166666667,
+          25.0627777777778
+        ]
+      },
+      "properties": {
+        "name": "中油 民權西路站",
+        "marker": [
+          121.5141667,
+          25.0627778
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市民權西路194號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214F",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.48972222222223,
+          25.05888888888889
+        ]
+      },
+      "properties": {
+        "name": "中油 菜寮站",
+        "marker": [
+          121.4897222,
+          25.0588889
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市重新路三段157號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214G",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5275,
+          25.092499999999998
+        ]
+      },
+      "properties": {
+        "name": "中油 福林站",
+        "marker": [
+          121.5275,
+          25.0925
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市中山北路五段465號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214H",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.46611111111112,
+          25.126944444444444
+        ]
+      },
+      "properties": {
+        "name": "中油 中央北路站",
+        "marker": [
+          121.4661111,
+          25.1269444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市中央北路四段584號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214J",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.54916666666666,
+          24.9775
+        ]
+      },
+      "properties": {
+        "name": "中油 寶橋站",
+        "marker": [
+          121.5491667,
+          24.9775
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市寶橋路219號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214K",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.53527777777778,
+          25.02583333333333
+        ]
+      },
+      "properties": {
+        "name": "中油 龍安站",
+        "marker": [
+          121.5352778,
+          25.0258333
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市和平東路二段2號(00:00~06:00僅提供自助加油)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214L",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.511111111111,
+          25.1080555555556
+        ]
+      },
+      "properties": {
+        "name": "中油 百齡四路站",
+        "marker": [
+          121.5111111,
+          25.1080556
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市承德路六段427號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214M",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.56694444444445,
+          25.04138888888889
+        ]
+      },
+      "properties": {
+        "name": "中油 忠孝東路站",
+        "marker": [
+          121.5669444,
+          25.0413889
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市忠孝東路五段69號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214X",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.56,
+          25.084999999999997
+        ]
+      },
+      "properties": {
+        "name": "中油 西湖",
+        "marker": [
+          121.56,
+          25.085
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "台北市內湖路一段59號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D214Z",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.44527777777778,
+          25.034722222222225
+        ]
+      },
+      "properties": {
+        "name": "中油 新莊站",
+        "marker": [
+          121.4452778,
+          25.0347222
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正路338號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2151",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.53944444444444,
+          25.004444444444445
+        ]
+      },
+      "properties": {
+        "name": "中油 萬隆站",
+        "marker": [
+          121.5394444,
+          25.0044444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市興隆路一段13號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2153",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.44555555555556,
+          25.16861111111111
+        ]
+      },
+      "properties": {
+        "name": "中油 淡水站",
+        "marker": [
+          121.4455556,
+          25.1686111
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正東路1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2154",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.527222222222,
+          25.0313888888889
+        ]
+      },
+      "properties": {
+        "name": "中油 金山南路站",
+        "marker": [
+          121.5272222,
+          25.0313889
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "台北市金山南路二段77號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2157",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.544444444444,
+          25.0497222222222
+        ]
+      },
+      "properties": {
+        "name": "中油 復興北路站",
+        "marker": [
+          121.5444444,
+          25.0497222
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "台北市復興北路31號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2159",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.53333333333333,
+          25.038611111111113
+        ]
+      },
+      "properties": {
+        "name": "中油 新生南路站",
+        "marker": [
+          121.5333333,
+          25.0386111
+        ],
+        "opening_hours": "07:00-22:00",
+        "address": "台北市仁愛路三段1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215H",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.463611111111,
+          25.0091666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 板橋民族路站",
+        "marker": [
+          121.4636111,
+          25.0091667
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市民族路90號(03:00~04:30僅提供自助加油)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215J",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.60444444444444,
+          25.054166666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 南港站",
+        "marker": [
+          121.6044444,
+          25.0541667
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市南港路二段50號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215K",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.47333333333333,
+          25.085277777777776
+        ]
+      },
+      "properties": {
+        "name": "中油 蘆洲站",
+        "marker": [
+          121.4733333,
+          25.0852778
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市三民路99號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215L",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.49222222222222,
+          25.032777777777778
+        ]
+      },
+      "properties": {
+        "name": "中油 環河南路站",
+        "marker": [
+          121.4922222,
+          25.0327778
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市環河南路二段274之2及177之1(柴油7:00~22:00))"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215M",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.37777777777777,
+          24.930833333333336
+        ]
+      },
+      "properties": {
+        "name": "中油 三峽站",
+        "marker": [
+          121.3777778,
+          24.9308333
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市介壽路一段193號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215N",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.35222222222221,
+          24.950555555555553
+        ]
+      },
+      "properties": {
+        "name": "中油 鶯歌站",
+        "marker": [
+          121.3522222,
+          24.9505556
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市文化路152號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215R",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.54194444444444,
+          24.96861111111111
+        ]
+      },
+      "properties": {
+        "name": "中油 新店北新路站",
+        "marker": [
+          121.5419444,
+          24.9686111
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市北新路一段90號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215T",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.50722222222223,
+          25.031388888888888
+        ]
+      },
+      "properties": {
+        "name": "中油 莒光路站",
+        "marker": [
+          121.5072222,
+          25.0313889
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市莒光路2號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215V",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.438888888889,
+          25.0513888888889
+        ]
+      },
+      "properties": {
+        "name": "中油 泰新站",
+        "marker": [
+          121.4388889,
+          25.0513889
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市新北大道五段1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215W",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.61194444444443,
+          25.0675
+        ]
+      },
+      "properties": {
+        "name": "中油 東湖站",
+        "marker": [
+          121.6119444,
+          25.0675
+        ],
+        "opening_hours": "07:00-22:00",
+        "address": "台北市康寧路三段225號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D215Y",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.340555555556,
+          24.9527777777778
+        ]
+      },
+      "properties": {
+        "name": "中油 鶯桃路站",
+        "marker": [
+          121.3405556,
+          24.9527778
+        ],
+        "opening_hours": "07:00-21:00",
+        "address": "新北市建國路608號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2162",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.50361111111111,
+          25.038333333333334
+        ]
+      },
+      "properties": {
+        "name": "中油 桂林路站",
+        "marker": [
+          121.5036111,
+          25.0383333
+        ],
+        "opening_hours": "07:00-22:00",
+        "address": "台北市桂林路53號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2163",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.55555555555556,
+          25.033055555555556
+        ]
+      },
+      "properties": {
+        "name": "中油 信義路站",
+        "marker": [
+          121.5555556,
+          25.0330556
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市信義路四段374號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2164",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.52583333333334,
+          25.020555555555553
+        ]
+      },
+      "properties": {
+        "name": "中油 汀州路站",
+        "marker": [
+          121.5258333,
+          25.0205556
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市汀州路三段１號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2165",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.56388888888888,
+          25.059444444444445
+        ]
+      },
+      "properties": {
+        "name": "中油 民生東路站",
+        "marker": [
+          121.5638889,
+          25.0594444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市三民路126號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2167",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5775,
+          25.039722222222224
+        ]
+      },
+      "properties": {
+        "name": "中油 松山路站",
+        "marker": [
+          121.5775,
+          25.0397222
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市松山路480號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2168",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5261111111111,
+          25.0875
+        ]
+      },
+      "properties": {
+        "name": "中油 文林路站",
+        "marker": [
+          121.5261111,
+          25.0875
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市文林路100號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D216A",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.53027777777778,
+          25.050833333333333
+        ]
+      },
+      "properties": {
+        "name": "中油 吉林路站",
+        "marker": [
+          121.5302778,
+          25.0508333
+        ],
+        "opening_hours": "07:00-22:00",
+        "address": "台北市吉林路31號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D216F",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.519722222222,
+          25.005
+        ]
+      },
+      "properties": {
+        "name": "中油 永和永利路站",
+        "marker": [
+          121.5197222,
+          25.005
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市永利路69號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D216K",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4563888888889,
+          25.064444444444444
+        ]
+      },
+      "properties": {
+        "name": "中油 五股工業區站",
+        "marker": [
+          121.4563889,
+          25.0644444
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "新北市五工路99-3號(周日營業時間:09~18)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D216L",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.55055555555555,
+          25.084444444444443
+        ]
+      },
+      "properties": {
+        "name": "中油 大直站",
+        "marker": [
+          121.5505556,
+          25.0844444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市明水路661號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D216R",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.480833333333,
+          25.0194444444444
+        ]
+      },
+      "properties": {
+        "name": "中油 埔墘站",
+        "marker": [
+          121.4808333,
+          25.0194444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中山路二段320號(自助加油及柴油24小時，人工汽油5:00-24:00，洗車8:00-20:00)"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D216Y",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.606666666667,
+          25.0641666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 安康加油加氣站",
+        "marker": [
+          121.6066667,
+          25.0641667
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "台北市安康路284號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2171",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4925,
+          25.071944444444444
+        ]
+      },
+      "properties": {
+        "name": "中油 重陽路",
+        "marker": [
+          121.4925,
+          25.0719444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市忠孝路一段１號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2172",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.52805555555555,
+          25.05666666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 新生北路站",
+        "marker": [
+          121.5280556,
+          25.0566667
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市新生北路二段71號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2173",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.45583333333333,
+          24.996111111111112
+        ]
+      },
+      "properties": {
+        "name": "中油 土城廣福路站",
+        "marker": [
+          121.4558333,
+          24.9961111
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市四川路１號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2174",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.440833333333,
+          24.9741666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 土城站",
+        "marker": [
+          121.4408333,
+          24.9741667
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中央路二段280號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2176",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.55805555555555,
+          25.049444444444447
+        ]
+      },
+      "properties": {
+        "name": "中油 光復北路站",
+        "marker": [
+          121.5580556,
+          25.0494444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市光復北路13號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2177",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.54222222222222,
+          24.97833333333333
+        ]
+      },
+      "properties": {
+        "name": "中油 大豐站",
+        "marker": [
+          121.5422222,
+          24.9783333
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市北新路二段205號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2178",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.52388888888889,
+          25.045833333333334
+        ]
+      },
+      "properties": {
+        "name": "中油 林森北路站",
+        "marker": [
+          121.5238889,
+          25.0458333
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市林森北路11號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D2179",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.48361111111112,
+          25.005
+        ]
+      },
+      "properties": {
+        "name": "中油 積穗站",
+        "marker": [
+          121.4836111,
+          25.005
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中山路二段550號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D217J",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.46194444444444,
+          25.093055555555555
+        ]
+      },
+      "properties": {
+        "name": "中油 蘆洲三民路站",
+        "marker": [
+          121.4619444,
+          25.0930556
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市三民路550號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.493,
+          25.062
+        ]
+      },
+      "properties": {
+        "name": "中油 國園",
+        "marker": [
+          121.493,
+          25.062
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市重新路三段49號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4604,
+          25.0235
+        ]
+      },
+      "properties": {
+        "name": "中油 北基新海",
+        "marker": [
+          121.4604,
+          25.0235
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市新海路137號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3652,
+          24.9394
+        ]
+      },
+      "properties": {
+        "name": "中油 三鶯",
+        "marker": [
+          121.3652,
+          24.9394
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市復興路316號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5118,
+          25.0041
+        ]
+      },
+      "properties": {
+        "name": "中油 永和",
+        "marker": [
+          121.5118,
+          25.0041
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中和路573號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.6084,
+          25.0726
+        ]
+      },
+      "properties": {
+        "name": "中油 康寧",
+        "marker": [
+          121.6084,
+          25.0726
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市康寧路三段30號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A53",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.621158,
+          25.055135
+        ]
+      },
+      "properties": {
+        "name": "中油 四海",
+        "marker": [
+          121.621158,
+          25.055135
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市大同路一段1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A67",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5287,
+          25.1017
+        ]
+      },
+      "properties": {
+        "name": "中油 芝山",
+        "marker": [
+          121.5287,
+          25.1017
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市至誠路二段40號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A83",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4352,
+          25.0576
+        ]
+      },
+      "properties": {
+        "name": "中油 永錡",
+        "marker": [
+          121.4352,
+          25.0576
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市泰林路二段47號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212A98",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4508,
+          25.062
+        ]
+      },
+      "properties": {
+        "name": "中油 大全",
+        "marker": [
+          121.4508,
+          25.062
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "新北市五權三路2號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.494463,
+          25.007013
+        ]
+      },
+      "properties": {
+        "name": "中油 嘉尤",
+        "marker": [
+          121.494463,
+          25.007013
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市橋和路241號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.479137,
+          25.021033
+        ]
+      },
+      "properties": {
+        "name": "中油 光仁",
+        "marker": [
+          121.479137,
+          25.021033
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市三民路一段106號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3979,
+          24.942
+        ]
+      },
+      "properties": {
+        "name": "中油 長壽山",
+        "marker": [
+          121.3979,
+          24.942
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市介壽路三段131號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4197,
+          25.0281
+        ]
+      },
+      "properties": {
+        "name": "中油 永錡中正",
+        "marker": [
+          121.4197,
+          25.0281
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "新北市中正路692之8號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4965,
+          25.0003
+        ]
+      },
+      "properties": {
+        "name": "中油 華中橋",
+        "marker": [
+          121.4965,
+          25.0003
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市連城路96號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4173,
+          25.0324
+        ]
+      },
+      "properties": {
+        "name": "中油 聯新",
+        "marker": [
+          121.4173,
+          25.0324
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市新北大道7段120號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B30",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.465227,
+          25.044631
+        ]
+      },
+      "properties": {
+        "name": "中油 興化",
+        "marker": [
+          121.465227,
+          25.044631
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市復興路三段117號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4986,
+          25.1247
+        ]
+      },
+      "properties": {
+        "name": "中油 關渡大業",
+        "marker": [
+          121.4986,
+          25.1247
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市大業路157號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B43",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5087,
+          25.1125
+        ]
+      },
+      "properties": {
+        "name": "中油 石牌愛心",
+        "marker": [
+          121.5087,
+          25.1125
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市承德路7段139號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B51",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.484931,
+          25.003479
+        ]
+      },
+      "properties": {
+        "name": "中油 全宏",
+        "marker": [
+          121.484931,
+          25.003479
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正路828號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B61",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.537,
+          25.0444
+        ]
+      },
+      "properties": {
+        "name": "中油 陽光市民",
+        "marker": [
+          121.537,
+          25.0444
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市建國南路一段57-1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B68",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4498,
+          24.9922
+        ]
+      },
+      "properties": {
+        "name": "中油 北基冠軍",
+        "marker": [
+          121.4498,
+          24.9922
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中央路一段7之1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B79",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.459353,
+          25.133656
+        ]
+      },
+      "properties": {
+        "name": "中油 竹圍",
+        "marker": [
+          121.459353,
+          25.133656
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市民權路86號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B81",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.505806,
+          24.999548
+        ]
+      },
+      "properties": {
+        "name": "中油 全宏二站",
+        "marker": [
+          121.505806,
+          24.999548
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中和路212號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212B85",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.353985,
+          24.957167
+        ]
+      },
+      "properties": {
+        "name": "中油 峰沅",
+        "marker": [
+          121.353985,
+          24.957167
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正一路225號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.449416,
+          25.165484
+        ]
+      },
+      "properties": {
+        "name": "中油 永秦",
+        "marker": [
+          121.449416,
+          25.165484
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正東路36號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4206,
+          25.0323
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊五洲",
+        "marker": [
+          121.4206,
+          25.0323
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市新北大道七段2號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.480401,
+          25.010017
+        ]
+      },
+      "properties": {
+        "name": "中油 板和",
+        "marker": [
+          121.480401,
+          25.010017
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正路1191號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C35",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.467977,
+          25.052246
+        ]
+      },
+      "properties": {
+        "name": "中油 興德",
+        "marker": [
+          121.467977,
+          25.052246
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市頭前路13號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C38",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4985,
+          25.1216
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊大業",
+        "marker": [
+          121.4985,
+          25.1216
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市大度路2號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C39",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5006,
+          25.0273
+        ]
+      },
+      "properties": {
+        "name": "中油 山隆萬大",
+        "marker": [
+          121.5006,
+          25.0273
+        ],
+        "opening_hours": "06:00-24:00",
+        "address": "台北市萬大路207號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C42",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4317,
+          24.9657
+        ]
+      },
+      "properties": {
+        "name": "中油 北基土城交流道",
+        "marker": [
+          121.4317,
+          24.9657
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "新北市中央路3段164號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C57",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.511922,
+          24.992398
+        ]
+      },
+      "properties": {
+        "name": "中油 高加",
+        "marker": [
+          121.511922,
+          24.992398
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市景平路177號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C59",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4405,
+          25.0336
+        ]
+      },
+      "properties": {
+        "name": "中油 新樹",
+        "marker": [
+          121.4405,
+          25.0336
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正路501號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C68",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3333,
+          24.9643
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊鳳鳴",
+        "marker": [
+          121.3333,
+          24.9643
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市鶯桃路412號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C70",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.6178,
+          25.0674
+        ]
+      },
+      "properties": {
+        "name": "中油 東湖",
+        "marker": [
+          121.6178,
+          25.0674
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市康寧街6號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212C95",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4687,
+          25.0447
+        ]
+      },
+      "properties": {
+        "name": "中油 山隆興隆",
+        "marker": [
+          121.4687,
+          25.0447
+        ],
+        "opening_hours": "06:00-23:00",
+        "address": "新北市重新路5段628號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.49258,
+          25.005755
+        ]
+      },
+      "properties": {
+        "name": "中油 橋和",
+        "marker": [
+          121.49258,
+          25.005755
+        ],
+        "opening_hours": "07:00-22:30",
+        "address": "新北市橋和路126號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3637943,
+          24.9565096
+        ]
+      },
+      "properties": {
+        "name": "中油 東林",
+        "marker": [
+          121.3637943,
+          24.9565096
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中正一路461之5號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4228,
+          24.9617
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊頂埔",
+        "marker": [
+          121.4228,
+          24.9617
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中央路四段43號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.459534,
+          25.04145
+        ]
+      },
+      "properties": {
+        "name": "中油 三花新莊",
+        "marker": [
+          121.459534,
+          25.04145
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市思源路89號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4876,
+          25.0824
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊碧華",
+        "marker": [
+          121.4876,
+          25.0824
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市溪尾街268號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5369,
+          25.0657
+        ]
+      },
+      "properties": {
+        "name": "中油 陽光建北",
+        "marker": [
+          121.5369,
+          25.0657
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "台北市建國北路3段91之1號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5047,
+          25.0054
+        ]
+      },
+      "properties": {
+        "name": "中油 北基嘉和",
+        "marker": [
+          121.5047,
+          25.0054
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市中山路二段22號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4341,
+          25.0272
+        ]
+      },
+      "properties": {
+        "name": "中油 好市多新莊",
+        "marker": [
+          121.4341,
+          25.0272
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "新北市建安里建國一路138號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.471,
+          25.0182
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊板橋",
+        "marker": [
+          121.471,
+          25.0182
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市縣民大道2段288號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D29",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4585,
+          25.0632
+        ]
+      },
+      "properties": {
+        "name": "中油 柑園五工",
+        "marker": [
+          121.4585,
+          25.0632
+        ],
+        "opening_hours": "07:00-23:00",
+        "address": "新北市五工路60號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D32",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4715,
+          25.0285
+        ]
+      },
+      "properties": {
+        "name": "中油 北基江翠",
+        "marker": [
+          121.4715,
+          25.0285
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市文化路2段262號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4878,
+          25.004
+        ]
+      },
+      "properties": {
+        "name": "中油 北基建一",
+        "marker": [
+          121.4878,
+          25.004
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市碧河里建一路18號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D35",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3366,
+          24.9717
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊鳳壹",
+        "marker": [
+          121.3366,
+          24.9717
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市鶯歌路276號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4887,
+          25.0769
+        ]
+      },
+      "properties": {
+        "name": "中油 思源仁美",
+        "marker": [
+          121.4887,
+          25.0769
+        ],
+        "opening_hours": "07:00-22:30",
+        "address": "新北市仁美街２號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D41",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4889,
+          25.0771
+        ]
+      },
+      "properties": {
+        "name": "中油 思源自強",
+        "marker": [
+          121.4889,
+          25.0771
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市自強路4段34號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D42",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.479,
+          25.0116
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊板橋三民路",
+        "marker": [
+          121.479,
+          25.0116
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市三民路2段257號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/TT6212D43",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5424,
+          24.9894
+        ]
+      },
+      "properties": {
+        "name": "中油 北基世新",
+        "marker": [
+          121.5424,
+          24.9894
+        ],
+        "opening_hours": "06:30-22:30",
+        "address": "台北市景興路293號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/D234G",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.37027777777777,
+          25.061666666666667
+        ]
+      },
+      "properties": {
+        "name": "中油 林口工三站",
+        "marker": [
+          121.3702778,
+          25.0616667
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市樂善里文化一路33號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212A71",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2057,
+          25.0611
+        ]
+      },
+      "properties": {
+        "name": "中油 中正東路",
+        "marker": [
+          121.2057,
+          25.0611
+        ],
+        "opening_hours": "05:30-22:00",
+        "address": "桃園市中正東路311號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212B84",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3258,
+          24.9621
+        ]
+      },
+      "properties": {
+        "name": "中油 佳園",
+        "marker": [
+          121.3258,
+          24.9621
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市福德一路395號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212C18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3646,
+          25.057
+        ]
+      },
+      "properties": {
+        "name": "中油 車容坊林口",
+        "marker": [
+          121.3646,
+          25.057
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市復興一路258號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212D08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2078,
+          25.0602
+        ]
+      },
+      "properties": {
+        "name": "中油 百鼎",
+        "marker": [
+          121.2078,
+          25.0602
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市中正東路340號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212E22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3823198,
+          25.0496034
+        ]
+      },
+      "properties": {
+        "name": "中油 仙林",
+        "marker": [
+          121.3823198,
+          25.0496034
+        ],
+        "opening_hours": "06:00-22:00",
+        "address": "桃園市文化一路88號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212E30",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3213,
+          24.9606
+        ]
+      },
+      "properties": {
+        "name": "中油 福德路",
+        "marker": [
+          121.3213,
+          24.9606
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市福德一路498號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212E31",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.385377,
+          25.048799
+        ]
+      },
+      "properties": {
+        "name": "中油 長庚",
+        "marker": [
+          121.385377,
+          25.048799
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市樂善里文化一路103號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cpc/YY6212E34",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3655129,
+          25.0583259
+        ]
+      },
+      "properties": {
+        "name": "中油 友仁",
+        "marker": [
+          121.3655129,
+          25.0583259
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "桃園市大湖里復興一路201號"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1259825736",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2231138,
+          24.9625741
+        ]
+      },
+      "properties": {
+        "name": "山隆加油站 新生站",
+        "marker": [
+          121.2231138,
+          24.9625741
+        ],
+        "opening_hours": "24/7",
+        "address": "桃園市中壢區新生路228"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1404154996",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4398404,
+          24.9791422
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.4398404,
+          24.9791422
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1404154997",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4393463,
+          24.979412
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.4393463,
+          24.979412
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1781298148",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4361112,
+          25.0571955
+        ]
+      },
+      "properties": {
+        "name": "台朔石油",
+        "marker": [
+          121.4361112,
+          25.0571955
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1837846836",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5643534,
+          25.082587
+        ]
+      },
+      "properties": {
+        "name": "西歐",
+        "marker": [
+          121.5643534,
+          25.082587
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2383405185",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2219855,
+          25.0141864
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.2219855,
+          25.0141864
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2467432955",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3762883,
+          25.0543466
+        ]
+      },
+      "properties": {
+        "name": "Smile速邁樂華亞站",
+        "marker": [
+          121.3762883,
+          25.0543466
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2616884875",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4525965,
+          25.0480032
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.4525965,
+          25.0480032
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3028959505",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5900975,
+          25.0531358
+        ]
+      },
+      "properties": {
+        "name": "全國",
+        "marker": [
+          121.5900975,
+          25.0531358
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3376848429",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5702657,
+          25.0538551
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.5702657,
+          25.0538551
+        ],
+        "opening_hours": "",
+        "address": "臺北市松山區塔悠路99"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3684310615",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3707728,
+          25.0610311
+        ]
+      },
+      "properties": {
+        "name": "台亞林口長庚加油站",
+        "marker": [
+          121.3707728,
+          25.0610311
+        ],
+        "opening_hours": "24/7",
+        "address": "桃園市龜山區文化一路41"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4427167857",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4649432,
+          25.0609329
+        ]
+      },
+      "properties": {
+        "name": "台亞石油(化成路站)",
+        "marker": [
+          121.4649432,
+          25.0609329
+        ],
+        "opening_hours": "24/7",
+        "address": "新北市新莊區新北大道二段167"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4848590228",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.492343,
+          25.0003451
+        ]
+      },
+      "properties": {
+        "name": "台亞石油中和健康路站",
+        "marker": [
+          121.492343,
+          25.0003451
+        ],
+        "opening_hours": "24/7",
+        "address": "新北市中和區建康路191"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12112275930",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5445872,
+          24.9791217
+        ]
+      },
+      "properties": {
+        "name": "台亞新店中興路站",
+        "marker": [
+          121.5445872,
+          24.9791217
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市新店區中興路三段131號",
+        "hours_source": "台亞加油站"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13495804828",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3977586,
+          24.9414668
+        ]
+      },
+      "properties": {
+        "name": "全國加油站 橫溪",
+        "marker": [
+          121.3977586,
+          24.9414668
+        ],
+        "opening_hours": "",
+        "address": "新北市三峽區介壽路三段114"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/255751642",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4849977,
+          25.0039374
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.4849977,
+          25.0039374
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/259672182",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.528326,
+          25.0955024
+        ]
+      },
+      "properties": {
+        "name": "台塑加油站 士林站",
+        "marker": [
+          121.528326,
+          25.0955024
+        ],
+        "opening_hours": "24/7",
+        "address": "臺北市士林區中山北路五段570"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/268232822",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4253226,
+          24.9631487
+        ]
+      },
+      "properties": {
+        "name": "台塑",
+        "marker": [
+          121.4253226,
+          24.9631487
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/269763599",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4322042,
+          24.965759
+        ]
+      },
+      "properties": {
+        "name": "全國加油站 土城交流道站",
+        "marker": [
+          121.4322042,
+          24.965759
+        ],
+        "opening_hours": "24/7",
+        "address": "新北市土城區中央路三段158"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/288169326",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5407588,
+          24.996296
+        ]
+      },
+      "properties": {
+        "name": "全國加油站 景美站",
+        "marker": [
+          121.5407588,
+          24.996296
+        ],
+        "opening_hours": "24/7",
+        "address": "臺北市文山區羅斯福路六段140"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/334130805",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4345165,
+          24.9722643
+        ]
+      },
+      "properties": {
+        "name": "台亞土城城林橋站",
+        "marker": [
+          121.4345165,
+          24.9722643
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "新北市土城區亞洲路9號",
+        "hours_source": "台亞加油站"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/342491081",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4479214,
+          24.9940012
+        ]
+      },
+      "properties": {
+        "name": "全國板橋四川路站",
+        "marker": [
+          121.4479214,
+          24.9940012
+        ],
+        "opening_hours": "24/7",
+        "address": "新北市板橋區四川路二段6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/362384505",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5039573,
+          25.1165784
+        ]
+      },
+      "properties": {
+        "name": "台亞承德站",
+        "marker": [
+          121.5039573,
+          25.1165784
+        ],
+        "opening_hours": "00:00-24:00",
+        "address": "臺北市北投區承德路七段303號",
+        "hours_source": "台亞加油站"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/516268073",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3280912,
+          24.9659939
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.3280912,
+          24.9659939
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/739042054",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4603236,
+          25.0447085
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.4603236,
+          25.0447085
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/899475285",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4720304,
+          25.0166635
+        ]
+      },
+      "properties": {
+        "name": "台塑石油 台亞板橋民生站",
+        "marker": [
+          121.4720304,
+          25.0166635
+        ],
+        "opening_hours": "24/7",
+        "address": "新北市板橋區民生路二段19"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1012380934",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4345418,
+          25.026336
+        ]
+      },
+      "properties": {
+        "name": "好市多加油站",
+        "marker": [
+          121.4345418,
+          25.026336
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1097613749",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4601295,
+          25.1405555
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.4601295,
+          25.1405555
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1148101286",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4705927,
+          25.043393
+        ]
+      },
+      "properties": {
+        "name": "台亞石油(環河路站)",
+        "marker": [
+          121.4705927,
+          25.043393
+        ],
+        "opening_hours": "06:00-22:00",
+        "address": "新北市三重區中興南街33-2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1286206087",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2073947,
+          25.0011792
+        ]
+      },
+      "properties": {
+        "name": "福懋青埔站",
+        "marker": [
+          121.2073947,
+          25.0011792
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1590025012",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3528258,
+          24.9466896
+        ]
+      },
+      "properties": {
+        "name": "全國加油站",
+        "marker": [
+          121.3528258,
+          24.9466896
+        ],
+        "opening_hours": "",
+        "address": ""
+      }
+    }
+  ]
+}

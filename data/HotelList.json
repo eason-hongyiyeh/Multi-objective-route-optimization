@@ -36,8 +36,7 @@
     {
       "HotelID": "Hotel_A15010000H_000291",
       "HotelName": "台北商旅（大安館）",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0387901,
       "PositionLon": 121.5461556,
       "HotelStars": 0,
@@ -67,8 +66,7 @@
     {
       "HotelID": "Hotel_A15010000H_000350",
       "HotelName": "愛莉亞汽車旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 24.935946,
       "PositionLon": 121.363821,
       "HotelStars": 0,
@@ -173,8 +171,7 @@
     {
       "HotelID": "Hotel_A15010000H_001123",
       "HotelName": "香奈爾汽車旅館 (新莊店)",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 25.0284124,
       "PositionLon": 121.4336972,
       "HotelStars": 0,
@@ -324,8 +321,7 @@
     {
       "HotelID": "Hotel_A15010000H_001956",
       "HotelName": "沃客商旅-西門館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.043161,
       "PositionLon": 121.508076,
       "HotelStars": 0,
@@ -520,8 +516,7 @@
     {
       "HotelID": "Hotel_A15010000H_003029",
       "HotelName": "沃客商旅-正義二館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.06068,
       "PositionLon": 121.497863,
       "HotelStars": 0,
@@ -536,8 +531,7 @@
     {
       "HotelID": "Hotel_A15010000H_003045",
       "HotelName": "太平洋商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.032465,
       "PositionLon": 121.557637,
       "HotelStars": 0,
@@ -567,8 +561,7 @@
     {
       "HotelID": "Hotel_A15010000H_003148",
       "HotelName": "互舍商旅台北館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.059433,
       "PositionLon": 121.513387,
       "HotelStars": 0,
@@ -598,8 +591,7 @@
     {
       "HotelID": "Hotel_A15010000H_003369",
       "HotelName": "天使青旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.042786,
       "PositionLon": 121.51219,
       "HotelStars": 0,
@@ -749,8 +741,7 @@
     {
       "HotelID": "Hotel_A15010000H_004355",
       "HotelName": "東驛商務旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.045714,
       "PositionLon": 121.50549,
       "HotelStars": 0,
@@ -765,8 +756,7 @@
     {
       "HotelID": "Hotel_A15010000H_004372",
       "HotelName": "鼎正國際商務旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0416641,
       "PositionLon": 121.5514003,
       "HotelStars": 0,
@@ -1066,8 +1056,7 @@
     {
       "HotelID": "Hotel_A15010000H_006400",
       "HotelName": "京都商務旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.054645,
       "PositionLon": 121.5249904,
       "HotelStars": 0,
@@ -1142,8 +1131,7 @@
     {
       "HotelID": "Hotel_A15010000H_006679",
       "HotelName": "城市商旅-航空館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.058352,
       "PositionLon": 121.211814,
       "HotelStars": 0,
@@ -1323,8 +1311,7 @@
     {
       "HotelID": "Hotel_A15010000H_007691",
       "HotelName": "美麗海精品汽車旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 25.060504,
       "PositionLon": 121.4620831,
       "HotelStars": 0,
@@ -1534,8 +1521,7 @@
     {
       "HotelID": "Hotel_A15010000H_009266",
       "HotelName": "府中棧精品商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.009502,
       "PositionLon": 121.459856,
       "HotelStars": 0,
@@ -1730,8 +1716,7 @@
     {
       "HotelID": "Hotel_A15010000H_010671",
       "HotelName": "宜家居商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.1381929,
       "PositionLon": 121.5028006,
       "HotelStars": 0,
@@ -1776,8 +1761,7 @@
     {
       "HotelID": "Hotel_A15010000H_011124",
       "HotelName": "神旺商務酒店",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0519036,
       "PositionLon": 121.5271212,
       "HotelStars": 0,
@@ -1837,8 +1821,7 @@
     {
       "HotelID": "Hotel_A15010000H_011300",
       "HotelName": "謙商旅(谷墨商旅-師大館)",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.026639,
       "PositionLon": 121.530695,
       "HotelStars": 0,
@@ -1943,8 +1926,7 @@
     {
       "HotelID": "Hotel_A15010000H_011664",
       "HotelName": "貴都城市商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 24.961639,
       "PositionLon": 121.226577,
       "HotelStars": 0,
@@ -2019,8 +2001,7 @@
     {
       "HotelID": "Hotel_A15010000H_012042",
       "HotelName": "探索汽車旅館南港館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 25.055584,
       "PositionLon": 121.59715,
       "HotelStars": 0,
@@ -2440,8 +2421,7 @@
     {
       "HotelID": "Hotel_A15010000H_014544",
       "HotelName": "安庭澔思青年旅舍",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.0521307,
       "PositionLon": 121.5149783,
       "HotelStars": 0,
@@ -2456,8 +2436,7 @@
     {
       "HotelID": "Hotel_A15010000H_014557",
       "HotelName": "華冠商旅HOTEL",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.039812,
       "PositionLon": 121.500798,
       "HotelStars": 0,
@@ -2517,8 +2496,7 @@
     {
       "HotelID": "Hotel_A15010000H_014776",
       "HotelName": "謙商旅-東門館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.034237,
       "PositionLon": 121.528927,
       "HotelStars": 0,
@@ -2533,8 +2511,7 @@
     {
       "HotelID": "Hotel_A15010000H_014997",
       "HotelName": "富粧商務旅店",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.045971,
       "PositionLon": 121.50312,
       "HotelStars": 0,
@@ -2564,8 +2541,7 @@
     {
       "HotelID": "Hotel_A15010000H_015244",
       "HotelName": "喵喵有約青年旅社",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.044354,
       "PositionLon": 121.507316,
       "HotelStars": 0,
@@ -2685,8 +2661,7 @@
     {
       "HotelID": "Hotel_A15010000H_016407",
       "HotelName": "挪威森林精品SPA汽車旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 24.9808276,
       "PositionLon": 121.5507933,
       "HotelStars": 0,
@@ -2731,8 +2706,7 @@
     {
       "HotelID": "Hotel_A15010000H_016583",
       "HotelName": "雪瓈花園汽車旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 24.971006,
       "PositionLon": 121.436956,
       "HotelStars": 0,
@@ -2747,8 +2721,7 @@
     {
       "HotelID": "Hotel_A15010000H_016903",
       "HotelName": "福泰桔子商務旅館西門店",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.041805,
       "PositionLon": 121.507783,
       "HotelStars": 0,
@@ -2883,8 +2856,7 @@
     {
       "HotelID": "Hotel_A15010000H_017476",
       "HotelName": "品川商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.006011,
       "PositionLon": 121.460825,
       "HotelStars": 0,
@@ -2914,8 +2886,7 @@
     {
       "HotelID": "Hotel_A15010000H_017870",
       "HotelName": "迪樂商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0528652,
       "PositionLon": 121.5119681,
       "HotelStars": 0,
@@ -3020,8 +2991,7 @@
     {
       "HotelID": "Hotel_A15010000H_018530",
       "HotelName": "美麗殿商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0092954,
       "PositionLon": 121.4580337,
       "HotelStars": 0,
@@ -3096,8 +3066,7 @@
     {
       "HotelID": "Hotel_A15010000H_019065",
       "HotelName": "美侖商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0531472,
       "PositionLon": 121.530352,
       "HotelStars": 0,
@@ -3172,8 +3141,7 @@
     {
       "HotelID": "Hotel_A15010000H_019501",
       "HotelName": "以琳商務旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 24.959942,
       "PositionLon": 121.220934,
       "HotelStars": 0,
@@ -3203,8 +3171,7 @@
     {
       "HotelID": "Hotel_A15010000H_019683",
       "HotelName": "名爵商務汽車旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "汽車旅館",
+      "HotelType": "汽車旅館",
       "PositionLat": 25.064789,
       "PositionLon": 121.49728,
       "HotelStars": 0,
@@ -3234,8 +3201,7 @@
     {
       "HotelID": "Hotel_A15010000H_019838",
       "HotelName": "葛瑞絲商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.003007,
       "PositionLon": 121.499102,
       "HotelStars": 0,
@@ -3250,8 +3216,7 @@
     {
       "HotelID": "Hotel_A15010000H_019936",
       "HotelName": "柔美商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.05436,
       "PositionLon": 121.535898,
       "HotelStars": 0,
@@ -3266,8 +3231,7 @@
     {
       "HotelID": "Hotel_A15010000H_019978",
       "HotelName": "台北薇米商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.061757,
       "PositionLon": 121.497167,
       "HotelStars": 0,
@@ -3387,8 +3351,7 @@
     {
       "HotelID": "Hotel_A15010000H_020312",
       "HotelName": "甄美精品商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.054575,
       "PositionLon": 121.526309,
       "HotelStars": 0,
@@ -3553,8 +3516,7 @@
     {
       "HotelID": "Hotel_A15010000H_021680",
       "HotelName": "背包棧旅店-台北長春店",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.054125,
       "PositionLon": 121.538847,
       "HotelStars": 0,
@@ -3614,8 +3576,7 @@
     {
       "HotelID": "Hotel_A15010000H_021857",
       "HotelName": "儷夏商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0446881,
       "PositionLon": 121.5084757,
       "HotelStars": 0,
@@ -3915,8 +3876,7 @@
     {
       "HotelID": "Hotel_A15010000H_028514",
       "HotelName": "青埔商務旅館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0046181,
       "PositionLon": 121.2109347,
       "HotelStars": 0,
@@ -4036,8 +3996,7 @@
     {
       "HotelID": "Hotel_A15010000H_032944",
       "HotelName": "天母之星商務會館",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.1136195,
       "PositionLon": 121.5139942,
       "HotelStars": 0,
@@ -4262,8 +4221,7 @@
     {
       "HotelID": "Hotel_A15010000H_035370",
       "HotelName": "日初青旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.04475,
       "PositionLon": 121.5133542,
       "HotelStars": 0,
@@ -4278,8 +4236,7 @@
     {
       "HotelID": "Hotel_A15010000H_035403",
       "HotelName": "金通商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.049577,
       "PositionLon": 121.513627,
       "HotelStars": 0,
@@ -4354,8 +4311,7 @@
     {
       "HotelID": "Hotel_A15010000H_035926",
       "HotelName": "大光瀛商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.0421407,
       "PositionLon": 121.5198716,
       "HotelStars": 0,
@@ -4370,8 +4326,7 @@
     {
       "HotelID": "Hotel_A15010000H_036000",
       "HotelName": "享住青旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.0459235,
       "PositionLon": 121.5147033,
       "HotelStars": 0,
@@ -4491,8 +4446,7 @@
     {
       "HotelID": "Hotel_A15010000H_037681",
       "HotelName": "合洋背包客棧",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "青年旅館／背包客棧",
+      "HotelType": "青年旅館／背包客棧",
       "PositionLat": 25.0631951,
       "PositionLon": 121.5151076,
       "HotelStars": 0,
@@ -4747,8 +4701,7 @@
     {
       "HotelID": "Hotel_A15010000H_039705",
       "HotelName": "立詳商旅",
-      "HotelType": "一般旅館",
-      "HotelSubtype": "商務旅館",
+      "HotelType": "商務旅館",
       "PositionLat": 25.044665,
       "PositionLon": 121.5149,
       "HotelStars": 0,

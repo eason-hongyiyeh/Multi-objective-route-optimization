@@ -4,10 +4,27 @@
 
 | 檔案／資料夾 | 內容與用途 | 地圖是否使用 |
 | --- | --- | --- |
+| [place_access.json](place_access.json) | 十個分類共用的出口步行索引。按主檔名稱和地點 ID 查 `places`，再以 `exit_id` 查 `exits` 的出口名稱和站碼。 | 是，據此限制在 1,200 公尺內。 |
 | [station_restaurants.csv](station_restaurants.csv) | 每個站碼到餐廳點位的最短步行距離，限 1,200 公尺內。 | 是，餐廳彈窗可查看步行起點。 |
 | [station_convenience.csv](station_convenience.csv) | 每個站碼到每間便利商店的最短步行距離，限 1,500 公尺內。 | 是，點店家可展開其他步行起點。 |
 | [market_stations.json](market_stations.json) | 夜市到捷運車站點位的步行路線、距離、時間與對應車站。目前有 17 筆。 | 是，用來畫「夜市步行路徑」虛線。 |
 | `.cache/` | 路網服務回應的快取。裡面以雜湊值命名的 JSON 各保存一組查詢回應，讓重複計算可使用已查過的結果。 | 不直接顯示，供計算程式使用。 |
+
+## 重建十大類
+
+平時直接執行 `python mrt_map.py`。只有更新位置、出入口、商場對照或 OSM 路網時才需從專案根目錄重新產生資料。使用 [Geofabrik 臺灣快照](https://download.geofabrik.de/asia/taiwan.html)，將第一個參數換成本機的 PBF 路徑。
+
+```powershell
+python -m pip install osmium "shapely>=2"
+python build_places.py walking/.cache/convenience_import/taiwan-261211.osm.pbf
+```
+
+預設下載[台灣中油加油站服務資訊](https://data.gov.tw/dataset/6065)。已有快照可以附加 `--cpc walking/.cache/cpc_stations.json` 在本機重建。重建會更新本索引和 [data 說明](../data/README.md) 列出的場域及餐飲關聯檔。重新啟動地圖才會讀取更新。
+
+- 目前的 OSM 快照為 2026-12-11。沿用專案出口配對條件，428 個可配對出口有 425 個在 35 公尺內接上可步行道路。從這些出口同時執行 Dijkstra，遵循道路步行方向限制，保留至少一個出口可達的地點。本站篩選不以站中心補缺。
+- 距離計入兩端接路估計，一般點位及出口最多接路 35 公尺，餐飲及商場代表點最多 100 公尺。可能受牆面、圍欄、樓層、營業時間等影響。索引不含站內、垂直移動與等候時間。
+- 優先以已收錄的地下街或商場入口計算。街區採代表點或路段，代表點無法接路時可改採區域內可達的道路節點。`target` 是目的座標，`target_type` 標明入口或街區道路節點。門檻套用於到達地點所用的目標，地圖會畫出通過篩選的完整場域。
+- 既有各站 CSV 為其他可選步行起點。地圖只列出口且距離不超過 1,200 公尺的結果。夜市桃紅虛線仍是原本的夜市到車站中心路線，和本索引所示的出口步行距離分別標示。
 
 ## 餐廳抽查
 

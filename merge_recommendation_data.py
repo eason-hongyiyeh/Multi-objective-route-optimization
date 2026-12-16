@@ -18,17 +18,22 @@ GROUPS = (
     ('AttractionList_with_fee_and_hours.json', 'AttractionCandidates.json', 'Attractions', 'Attraction'),
     ('RestaurantList.json', 'RestaurantCandidates.json', 'Restaurants', 'Restaurant'),
 )
+RETIRED_ATTRACTIONS = {
+    'Attraction_OSM_node_10130475144', 'Attraction_OSM_way_1015391153',
+    'Attraction_OSM_node_13979711901', 'Attraction_OSM_way_234857953',
+    'Attraction_OSM_node_12717497607',
+}
 ATTRACTION_DEFAULTS = {
     'AttractionID': '', 'AttractionName': '', 'PositionLat': None, 'PositionLon': None,
     'Category': '', 'PostalAddress': {}, 'ServiceTimeInfo': '', 'FeeInfo': '',
     'CoordinateType': '', 'SourceURL': '', 'DataIssues': [], 'OSMLevel': None,
-    'NearbyStationIDs': [], 'PossibleDuplicateIDs': [], 'ImportSource': '',
+    'PossibleDuplicateIDs': [],
 }
 
 
 def normalize_attraction(record):
     row = {key: deepcopy(record.get(key, default)) for key, default in ATTRACTION_DEFAULTS.items()}
-    row.update({key: deepcopy(value) for key, value in record.items() if key not in row})
+    row.update({key: deepcopy(value) for key, value in record.items() if key not in row and key not in ('ImportSource', 'NearbyStationIDs')})
     osm = re.fullmatch(r'Attraction_OSM_(node|way|relation)_(\d+)', row['AttractionID'])
     if osm and not row['SourceURL']:
         row['SourceURL'] = f'https://www.openstreetmap.org/{osm[1]}/{osm[2]}'
@@ -41,6 +46,14 @@ def normalize_attraction(record):
         issues.append('unverified_area_coordinate')
     row['DataIssues'] = list(dict.fromkeys(issues))
     return row
+
+
+ATTRACTION_FIELDS = ('AttractionID', 'AttractionName', 'PositionLat', 'PositionLon',
+                     'Category', 'ServiceTimeInfo', 'FeeInfo')
+
+
+def compact_attraction(row):
+    return {key: row.get(key, ATTRACTION_DEFAULTS[key]) for key in ATTRACTION_FIELDS}
 
 
 def latest_source(root):
@@ -110,6 +123,8 @@ def merge_data(root=ROOT, source=None):
             raise ValueError(f'{candidate} 尚未完成下載。')
         relative = candidate_path.relative_to(root).as_posix()
         additions = incoming[key]
+        if prefix == 'Attraction':
+            additions = [item for item in additions if item.get('AttractionID') not in RETIRED_ATTRACTIONS]
         if prefix == 'Restaurant':
             retired = {'Restaurant_OSM_node_' + value for value in RETIRED_RESTAURANTS}
             additions = [item for item in additions if item.get('RestaurantID') not in retired]
@@ -129,7 +144,7 @@ def merge_data(root=ROOT, source=None):
                         row['DataIssues'] = [v for v in row.get('DataIssues', []) if v != 'possible_duplicate']
                 slim_restaurant(row)
         output = deepcopy(original)
-        output[key] = [normalize_attraction(row) for row in rows] if prefix == 'Attraction' else rows
+        output[key] = [compact_attraction(normalize_attraction(row)) for row in rows] if prefix == 'Attraction' else rows
         original_metadata = {k: output.pop(k) for k in ('ProviderID', 'UpdateInterval') if k in output}
         if original_metadata:
             output.setdefault('OriginalMetadata', {}).update(original_metadata)

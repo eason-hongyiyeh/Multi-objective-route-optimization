@@ -144,17 +144,43 @@ window.setupItineraryQuery = async function (map, routeUI, heldPlaceIds = new Se
     const origin = catalog.stops.find(s => s.id === 'BL07') || catalog.stops[0];
     el('itinerary-origin').value = `${origin.name} · ${origin.id} · ${origin.line_name}`;
     const destinations = new Map(options.destinations.map(s => [s.id, s]));
-    const destination = destinations.get(options.default_destination) || options.destinations[0];
-    el('itinerary-destination').value = `${destination.name} · ${destination.id} · ${destination.line_name}`;
+    const kind = el('kind');
+    let check;
+    if (kind.options) {
+      const groups = [...kind.options].slice(1,11).map(o => [o.text, o.value]);
+      const quick = [['附近景點','景點'],['美食推薦','圈外餐飲'],['住宿推薦','住宿'],['逛街購物','大型商場'],['夜市美食','夜市'],['找廁所','找廁所'],['寄放行李','寄放行李']];
+      for (const [id, items] of [['quick',quick],['categories',groups]]) {
+        for (const [label,value] of items) {
+          const button = node('button', label);
+          button.type = 'button'; button.dataset.kind = value;
+          button.onclick = () => { kind.value = value; kind.dispatchEvent(new Event('input',{bubbles:true})); };
+          el(id).append(button);
+        }
+      }
+      function syncMode() {
+        const combo = kind.value === '景點＋餐廳';
+        for (const id of ['combo','combo-time','single']) {
+          const section = el(id);
+          section.hidden = (id !== 'single') !== combo;
+          section.querySelectorAll('input,select').forEach(field => field.disabled = section.hidden);
+        }
+        form.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind.value));
+        el('conditions').textContent = ['寄放行李'].includes(kind.value) ? '資料待補齊' : '';
+      }
+      kind.addEventListener('input', syncMode); syncMode();
+      check=setupSearch({el, form, catalog, submit, syncMode, labels, updateArea});
+    }
     const normalize = value => value.trim().replaceAll('臺', '台').toUpperCase();
     function updateArea() {
+      const hint = el('itinerary-area');
       const value = el('itinerary-destination').value.trim();
       let stop = destinations.get(labels.get(value) || normalize(value));
+      if (!value || kind.value !== '景點＋餐廳') { hint.textContent = '限指定站或出發站周邊，尚未支援全路網搜尋。'; return; }
       if (!stop) {
         const matches = options.destinations.filter(s => normalize(s.name) === normalize(value));
         if (matches.length && new Set(matches.map(s => s.station_codes.join('/'))).size === 1) stop = matches[0];
       }
-      const hint = el('itinerary-area');
+
       if (!stop) {
         hint.textContent = '請輸入站名或站碼，也可以從清單選擇。機捷與一般捷運同名時，請指定站碼。';
         return;
@@ -174,14 +200,34 @@ window.setupItineraryQuery = async function (map, routeUI, heldPlaceIds = new Se
     submit.disabled = false; form.dataset.ready = 'true';
     el('itinerary-clear').addEventListener('click', () => clear());
     form.addEventListener('input', () => { clear(); updateArea(); });
+    form.addEventListener('change', updateArea);
     form.addEventListener('submit', async event => {
       event.preventDefault(); clear();
+      let q;
+      if (check) {
+        const attempt=number;
+        submit.disabled=true;
+        try { q=await check(); }
+        catch(error) { if (attempt===number) { feedback.textContent=error.message; feedback.className='error'; } }
+        finally { if (attempt===number) submit.disabled=false; }
+        if (attempt!==number) return;
+        if (!q) return;
+      }
       const current = ++number, request = new AbortController(); controller = request;
       const timer = setTimeout(() => request.abort(), 65000);
       submit.disabled = true; feedback.textContent = '正在比對景點、餐廳、捷運班表與道路步行路徑，首次查詢可能需要約 40 秒…';
       try {
+        if (q && q.kind !== '景點＋餐廳') {
+          feedback.textContent='正在核對捷運、步行距離和營業時間…';
+          const response=await fetch('/api/places?'+new URLSearchParams(q),{signal:request.signal});
+          const data=await response.json();
+          if(current!==number) return;
+          if(!response.ok || data.error) throw Error(data.error || '搜尋失敗');
+          showPlaces({results, feedback, node, minutes, heldPlaceIds, el, form, map, routeUI, overlay},q,data);
+          return;
+        }
         const params = new URLSearchParams({ origin: labels.get(el('itinerary-origin').value.trim()) || el('itinerary-origin').value.trim(),
-          destination: labels.get(el('itinerary-destination').value.trim()) || el('itinerary-destination').value.trim(),
+          destination: q ? q.destination || q.origin : el('itinerary-destination').value.trim(),
           departure_at: el('itinerary-departure').value, holiday: el('itinerary-holiday').checked ? '1' : '0',
           stairs: el('itinerary-stairs')?.checked ? '1' : '0',
           fare_mode: 'stored_value',
